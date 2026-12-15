@@ -18,13 +18,13 @@ npm run preview
 
 The site is published from the `docs/` folder on `main` to:
 
-https://jaredwhalen.github.io/storycoprs-x-mic/
+https://storycorps.github.io/storycorps-x-mic/
 
 ```sh
 make github
 ```
 
-That builds with `BASE_PATH=/storycoprs-x-mic`, copies `build/` → `docs/`, adds `.nojekyll`, commits, and pushes. In the repo settings, set Pages source to **Deploy from a branch** → `main` / `/docs`.
+That builds with `BASE_PATH=/storycorps-x-mic`, copies `build/` → `docs/`, adds `.nojekyll`, commits, and pushes. In the repo settings, set Pages source to **Deploy from a branch** → `main` / `/docs`.
 
 ## Copy
 

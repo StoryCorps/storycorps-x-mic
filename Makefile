@@ -1,5 +1,5 @@
-# Project Pages URL: https://jaredwhalen.github.io/storycoprs-x-mic/
-BASE_PATH ?= /storycoprs-x-mic
+# Project Pages URL: https://storycorps.github.io/storycorps-x-mic/
+BASE_PATH ?= /storycorps-x-mic
 
 .PHONY: github
 
