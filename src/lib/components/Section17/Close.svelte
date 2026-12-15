@@ -2,7 +2,7 @@
 	import RichText from '#lib/components/shared/RichText.svelte';
 	import SectionShell from '#lib/components/shared/SectionShell.svelte';
 	import type { SlideProps } from '#lib/components/shared/slide.ts';
-	import { assetUrl } from '#lib/paths.ts';
+	import { appPath, assetUrl, resolveAppHref } from '#lib/paths.ts';
 	import type { Attachment } from 'svelte/attachments';
 
 	let { section, height }: SlideProps = $props();
@@ -67,11 +67,12 @@
 		): ResolvedCta => {
 			const watch = isWatchCta(href, label);
 			const playbook = !watch && isPlaybookCta(href, label);
+			const resolvedHref = resolveAppHref(href) || (watch ? appPath('/videos') : '#download-report');
 			return {
 				key,
 				label: flatLabel(label),
 				lines: labelLines(label),
-				href: href || '#download-report',
+				href: resolvedHref,
 				iconPath:
 					icon ??
 					(watch ? CTA_ICON_PLAY : playbook ? CTA_ICON_CHECKLIST : CTA_ICON_DOWNLOAD),

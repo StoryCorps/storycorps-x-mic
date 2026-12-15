@@ -24,300 +24,300 @@ videos_page.body_2: Together, StoryCorps and More in Common explored how these s
 
 [.videos]
 id: aguilar-animation-long
-title: Aguilar · Animation
+title: Aguilar
 cluster: aguilar
 variant: long
 format: animation
 src: /media/videos/Aguilar_Animation_Long_Final_7.29.26.mp4
-poster: /media/videos/posters/aguilar.jpg
+poster: /media/videos/posters/aguilar-animation-long.jpg
 
 id: aguilar-animation-short
-title: Aguilar · Animation
+title: Aguilar
 cluster: aguilar
 variant: short
 format: animation
 src: /media/videos/Aguilar_Animation_Short_Final_7.29.26.mp4
-poster: /media/videos/posters/aguilar.jpg
+poster: /media/videos/posters/aguilar-animation-short.jpg
 
 id: aguilar-documentary-long
-title: Aguilar · Documentary
+title: Aguilar
 cluster: aguilar
 variant: long
 format: documentary
 src: /media/videos/Aguilar_Documentary_Long_Final_7.29.26.mp4
-poster: /media/videos/posters/aguilar.jpg
+poster: /media/videos/posters/aguilar-documentary-long.jpg
 
 id: aguilar-documentary-short
-title: Aguilar · Documentary
+title: Aguilar
 cluster: aguilar
 variant: short
 format: documentary
 src: /media/videos/Aguilar_Documentary_Short_Final_7.29.26.mp4
-poster: /media/videos/posters/aguilar.jpg
+poster: /media/videos/posters/aguilar-documentary-short.jpg
 
 id: corron-noponen-documentary-short
-title: Corron & Noponen · Documentary
+title: Corron & Noponen
 cluster: corron-noponen
 variant: short
 format: documentary
-src: /media/videos/Corron&Noponen_Documentary_Clip_7.29.26.mp4
-poster: /media/videos/posters/corron-noponen.jpg
+src: /media/videos/Corron_Noponen_Documentary_Clip_7.29.26.mp4
+poster: /media/videos/posters/corron-noponen-documentary-short.jpg
 
 id: drew-documentary-long
-title: Drew · Documentary
+title: Drew
 cluster: drew
 variant: long
 format: documentary
 src: /media/videos/Drew_Documentary_Long_Final_7.29.26.mp4
-poster: /media/videos/posters/drew.jpg
+poster: /media/videos/posters/drew-documentary-long.jpg
 
 id: drew-documentary-short
-title: Drew · Documentary
+title: Drew
 cluster: drew
 variant: short
 format: documentary
 src: /media/videos/Drew_Documentary_Short_Final_7.29.26.mp4
-poster: /media/videos/posters/drew.jpg
+poster: /media/videos/posters/drew-documentary-short.jpg
 
 id: encinas-animation-long
-title: Encinas · Animation
+title: Encinas
 cluster: encinas
 variant: long
 format: animation
 src: /media/videos/Encinas_Animation_Long_Final_7.29.16.mp4
-poster: /media/videos/posters/encinas.jpg
+poster: /media/videos/posters/encinas-animation-long.jpg
 
 id: encinas-animation-short
-title: Encinas · Animation
+title: Encinas
 cluster: encinas
 variant: short
 format: animation
 src: /media/videos/Encinas_Animation_Short_Final_7.29.26.mp4
-poster: /media/videos/posters/encinas.jpg
+poster: /media/videos/posters/encinas-animation-short.jpg
 
 id: encinas-documentary-long
-title: Encinas · Documentary
+title: Encinas
 cluster: encinas
 variant: long
 format: documentary
 src: /media/videos/Encinas_Documentary_Long_Final_7.29.26.mp4
-poster: /media/videos/posters/encinas.jpg
+poster: /media/videos/posters/encinas-documentary-long.jpg
 
 id: encinas-documentary-short
-title: Encinas · Documentary
+title: Encinas
 cluster: encinas
 variant: short
 format: documentary
 src: /media/videos/Encinas_Documentary_Short_Final_7.29.26.mp4
-poster: /media/videos/posters/encinas.jpg
+poster: /media/videos/posters/encinas-documentary-short.jpg
 
 id: friendship-house-montage-long
 title: Friendship House
 cluster: friendship-house
 variant: long
 format: documentary
-src: /media/videos/Friendship House Montage_Documentary_Final_7.26.29.mp4
-poster: /media/videos/posters/friendship-house.jpg
+src: /media/videos/Friendship_House_Montage_Documentary_Final_7.26.29.mp4
+poster: /media/videos/posters/friendship-house-montage-long.jpg
 
 id: griffin-documentary-short
-title: Griffin · Documentary
+title: Griffin
 cluster: griffin
 variant: short
 format: documentary
 src: /media/videos/Griffin_Documentary_Short_Final_7.29.2026.mp4
-poster: /media/videos/posters/griffin.jpg
+poster: /media/videos/posters/griffin-documentary-short.jpg
 
 id: hunte-hagbloom-animation-short
-title: Hunte & Hagbloom · Animation
+title: Hunte & Hagbloom
 cluster: hunte-hagbloom
 variant: short
 format: animation
-src: /media/videos/Hunte&Hagbloom_Short_Animation_Final_7.29.26.mp4
-poster: /media/videos/posters/hunte-hagbloom.jpg
+src: /media/videos/Hunte_Hagbloom_Short_Animation_Final_7.29.26.mp4
+poster: /media/videos/posters/hunte-hagbloom-animation-short.jpg
 
 id: hunte-animation-long
-title: Hunte · Animation
+title: Hunte
 cluster: hunte
 variant: long
 format: animation
 src: /media/videos/Hunte_Animation_Long_Final_7.29.26.mp4
-poster: /media/videos/posters/hunte.jpg
+poster: /media/videos/posters/hunte-animation-long.jpg
 
 id: hunte-documentary-long
-title: Hunte · Documentary
+title: Hunte
 cluster: hunte
 variant: long
 format: documentary
 src: /media/videos/Hunte_Documentary_Long_Final_7.29.26.mp4
-poster: /media/videos/posters/hunte.jpg
+poster: /media/videos/posters/hunte-documentary-long.jpg
 
 id: hunte-documentary-short
-title: Hunte · Documentary
+title: Hunte
 cluster: hunte
 variant: short
 format: documentary
 src: /media/videos/Hunte_Documentary_Short_Final_7.29.26.mp4
-poster: /media/videos/posters/hunte.jpg
+poster: /media/videos/posters/hunte-documentary-short.jpg
 
 id: jelks-drew-animation-long
-title: Jelks & Drew · Animation
+title: Jelks & Drew
 cluster: jelks-drew
 variant: long
 format: animation
-src: /media/videos/Jelks&Drew_Animation_Long_Final_7.29.26.mp4
-poster: /media/videos/posters/jelks-drew.jpg
+src: /media/videos/Jelks_Drew_Animation_Long_Final_7.29.26.mp4
+poster: /media/videos/posters/jelks-drew-animation-long.jpg
 
 id: jelks-drew-animation-short
-title: Jelks & Drew · Animation
+title: Jelks & Drew
 cluster: jelks-drew
 variant: short
 format: animation
-src: /media/videos/Jelks&Drew_Animation_Short_Final_7.29.26.mp4
-poster: /media/videos/posters/jelks-drew.jpg
+src: /media/videos/Jelks_Drew_Animation_Short_Final_7.29.26.mp4
+poster: /media/videos/posters/jelks-drew-animation-short.jpg
 
 id: jelks-drew-documentary-long
-title: Jelks & Drew · Documentary
+title: Jelks & Drew
 cluster: jelks-drew
 variant: long
 format: documentary
-src: /media/videos/Jelks&Drew_Documentary_Long_Final_7.29.26.mp4
-poster: /media/videos/posters/jelks-drew.jpg
+src: /media/videos/Jelks_Drew_Documentary_Long_Final_7.29.26.mp4
+poster: /media/videos/posters/jelks-drew-documentary-long.jpg
 
 id: jelks-drew-documentary-short
-title: Jelks & Drew · Documentary
+title: Jelks & Drew
 cluster: jelks-drew
 variant: short
 format: documentary
-src: /media/videos/Jelks&Drew_Documentary_Short_Final_7.29.26.mp4
-poster: /media/videos/posters/jelks-drew.jpg
+src: /media/videos/Jelks_Drew_Documentary_Short_Final_7.29.26.mp4
+poster: /media/videos/posters/jelks-drew-documentary-short.jpg
 
 id: lay-drew-documentary-long
-title: Lay & Drew · Documentary
+title: Lay & Drew
 cluster: lay-drew
 variant: long
 format: documentary
-src: /media/videos/Lay&Drew_Documentary_Long_Final_7.29.26.mp4
-poster: /media/videos/posters/lay-drew.jpg
+src: /media/videos/Lay_Drew_Documentary_Long_Final_7.29.26.mp4
+poster: /media/videos/posters/lay-drew-documentary-long.jpg
 
 id: lay-drew-documentary-short
-title: Lay & Drew · Documentary
+title: Lay & Drew
 cluster: lay-drew
 variant: short
 format: documentary
-src: /media/videos/Lay&Drew_Documentary_Short_Final_7.29.26.mp4
-poster: /media/videos/posters/lay-drew.jpg
+src: /media/videos/Lay_Drew_Documentary_Short_Final_7.29.26.mp4
+poster: /media/videos/posters/lay-drew-documentary-short.jpg
 
 id: lynn-lashay-animation-long
-title: Lynn & Lashay · Animation
+title: Lynn & Lashay
 cluster: lynn-lashay
 variant: long
 format: animation
-src: /media/videos/Lynn & Lashay_Animation_Long_Final_7.29.26.mp4
-poster: /media/videos/posters/lynn-lashay.jpg
+src: /media/videos/Lynn_Lashay_Animation_Long_Final_7.29.26.mp4
+poster: /media/videos/posters/lynn-lashay-animation-long.jpg
 
 id: lynn-lashay-animation-short
-title: Lynn & Lashay · Animation
+title: Lynn & Lashay
 cluster: lynn-lashay
 variant: short
 format: animation
-src: /media/videos/Lynn & Lashay_Animation_Short_Final_7.29.26.mp4
-poster: /media/videos/posters/lynn-lashay.jpg
+src: /media/videos/Lynn_Lashay_Animation_Short_Final_7.29.26.mp4
+poster: /media/videos/posters/lynn-lashay-animation-short.jpg
 
 id: sabbath-robertson-documentary-long
-title: Sabbath & Robertson · Documentary
+title: Sabbath & Robertson
 cluster: sabbath-robertson
 variant: long
 format: documentary
-src: /media/videos/Sabbath & Robertson_Documentary_Long_Final_7.29.26.mp4
-poster: /media/videos/posters/sabbath-robertson.jpg
+src: /media/videos/Sabbath_Robertson_Documentary_Long_Final_7.29.26.mp4
+poster: /media/videos/posters/sabbath-robertson-documentary-long.jpg
 
 id: sabbath-robertson-documentary-short
-title: Sabbath & Robertson · Documentary
+title: Sabbath & Robertson
 cluster: sabbath-robertson
 variant: short
 format: documentary
-src: /media/videos/Sabbath & Robertson_Documentary_Short_Final_7.29.26.mp4
-poster: /media/videos/posters/sabbath-robertson.jpg
+src: /media/videos/Sabbath_Robertson_Documentary_Short_Final_7.29.26.mp4
+poster: /media/videos/posters/sabbath-robertson-documentary-short.jpg
 
 id: sabbath-titlow-documentary-long
-title: Sabbath & Titlow · Documentary
+title: Sabbath & Titlow
 cluster: sabbath-titlow
 variant: long
 format: documentary
-src: /media/videos/Sabbath&TItlow_Documentary_Long_Final_7.29.26.mp4
-poster: /media/videos/posters/sabbath-titlow.jpg
+src: /media/videos/Sabbath_Titlow_Documentary_Long_Final_7.29.26.mp4
+poster: /media/videos/posters/sabbath-titlow-documentary-long.jpg
 
 id: sabbath-titlow-documentary-short
-title: Sabbath & Titlow · Documentary
+title: Sabbath & Titlow
 cluster: sabbath-titlow
 variant: short
 format: documentary
-src: /media/videos/Sabbath&Titlow_Documentary_Short_Final_7.29.26.mp4
-poster: /media/videos/posters/sabbath-titlow.jpg
+src: /media/videos/Sabbath_Titlow_Documentary_Short_Final_7.29.26.mp4
+poster: /media/videos/posters/sabbath-titlow-documentary-short.jpg
 
 id: sharp-animation-long
-title: Sharp · Animation
+title: Sharp
 cluster: sharp
 variant: long
 format: animation
 src: /media/videos/Sharp_Animation_Long_Final_7.29.26.mp4
-poster: /media/videos/posters/sharp.jpg
+poster: /media/videos/posters/sharp-animation-long.jpg
 
 id: sharp-animation-short
-title: Sharp · Animation
+title: Sharp
 cluster: sharp
 variant: short
 format: animation
 src: /media/videos/Sharp_Animation_Short_Final_7.29.26.mp4
-poster: /media/videos/posters/sharp.jpg
+poster: /media/videos/posters/sharp-animation-short.jpg
 
 id: sharp-documentary-long
-title: Sharp · Documentary
+title: Sharp
 cluster: sharp
 variant: long
 format: documentary
 src: /media/videos/Sharp_Documentary_Long_Final_7.29.26.mp4
-poster: /media/videos/posters/sharp.jpg
+poster: /media/videos/posters/sharp-documentary-long.jpg
 
 id: sharp-documentary-short
-title: Sharp · Documentary
+title: Sharp
 cluster: sharp
 variant: short
 format: documentary
 src: /media/videos/Sharp_Documentary_Short_Final_7.29.26.mp4
-poster: /media/videos/posters/sharp.jpg
+poster: /media/videos/posters/sharp-documentary-short.jpg
 
 id: walls-animation-short
-title: Walls · Animation
+title: Walls
 cluster: walls
 variant: short
 format: animation
 src: /media/videos/Walls_Animation_Clip_Final_7.29.26.mp4
-poster: /media/videos/posters/walls.jpg
+poster: /media/videos/posters/walls-animation-short.jpg
 
 id: walls-animation-long
-title: Walls · Animation
+title: Walls
 cluster: walls
 variant: long
 format: animation
 src: /media/videos/Walls_Animation_Long_Final_7.29.26.mp4
-poster: /media/videos/posters/walls.jpg
+poster: /media/videos/posters/walls-animation-long.jpg
 
 id: walls-documentary-long
-title: Walls · Documentary
+title: Walls
 cluster: walls
 variant: long
 format: documentary
 src: /media/videos/Walls_Documentary_Long_Final_7.29.26.mp4
-poster: /media/videos/posters/walls.jpg
+poster: /media/videos/posters/walls-documentary-long.jpg
 
 id: walls-documentary-short
-title: Walls · Documentary
+title: Walls
 cluster: walls
 variant: short
 format: documentary
 src: /media/videos/Walls__Documentary_Clip_7.29.26.mp4
-poster: /media/videos/posters/walls.jpg
+poster: /media/videos/posters/walls-documentary-short.jpg
 
 []
 
@@ -570,7 +570,7 @@ media: /media/section-8/griffin.png
 
 id: jelks-drew
 label: Jelks & Drew
-video_src: /media/videos/Jelks&Drew_Documentary_Long_Final_7.29.26.mp4
+video_src: /media/videos/Jelks_Drew_Documentary_Long_Final_7.29.26.mp4
 media: /media/section-8/jelks-drew.png
 
 
@@ -843,7 +843,7 @@ body: We tested <strong>14 stories on Meta and YouTube</strong>, running campaig
 id: la
 label: Louisiana — Shreveport
 silhouette: /media/section-15/louisiana.svg
-video_src: /media/videos/Friendship House Montage_Documentary_Final_7.26.29.mp4
+video_src: /media/videos/Friendship_House_Montage_Documentary_Final_7.26.29.mp4
 story: [Placeholder: campaign story example — LA]
 cta_label: [Placeholder: volunteer opportunity CTA]
 cta_href: #

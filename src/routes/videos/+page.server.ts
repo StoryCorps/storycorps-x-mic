@@ -23,7 +23,10 @@ export const load: PageServerLoad = async () => {
 		.map((v, i) => ({
 			...v,
 			id: v.id?.trim() || `video-${i}`,
-			title: v.title.trim(),
+			title: v.title
+				.trim()
+				.replace(/\s*[·•]\s*(Animation|Documentary|Montage)\s*$/i, '')
+				.trim(),
 			src: v.src,
 			poster: v.poster || undefined
 		}));

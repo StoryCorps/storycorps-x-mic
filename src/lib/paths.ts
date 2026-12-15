@@ -13,6 +13,20 @@ export function videoSharePath(videoId: string): string {
 	return `${appPath('/videos')}?v=${encodeURIComponent(videoId)}`;
 }
 
+/**
+ * Prefix known app routes with `paths.base` so prerender / GH Pages links stay in-base.
+ * Leaves hashes, absolute URLs, and unknown paths unchanged.
+ */
+export function resolveAppHref(href: string | undefined | null): string {
+	const raw = (href ?? '').trim();
+	if (!raw) return '';
+	if (raw === '/') return appPath('/');
+	if (raw === '/videos' || raw.startsWith('/videos?') || raw.startsWith('/videos#')) {
+		return `${appPath('/videos')}${raw.slice('/videos'.length)}`;
+	}
+	return raw;
+}
+
 /** Absolute URL for Web Share / clipboard (client-only; falls back to the path). */
 export function absoluteUrl(pathOrUrl: string): string {
 	if (/^(?:[a-z][a-z0-9+.-]*:)?\/\//i.test(pathOrUrl)) return pathOrUrl;
