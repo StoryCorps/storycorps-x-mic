@@ -44,6 +44,10 @@ function normalizeCopy(copy: SiteCopy): SiteCopy {
 		markets: (section.markets ?? []).map((m) => ({
 			...m,
 			cta_href: usableHref(m.cta_href) || '#'
+		})),
+		ctas: (section.ctas ?? []).map((c) => ({
+			...c,
+			href: usableHref(c.href)
 		}))
 	}));
 

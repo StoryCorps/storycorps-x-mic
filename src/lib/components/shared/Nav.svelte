@@ -7,18 +7,60 @@
 	let { nav }: { nav?: SiteCopy['nav'] } = $props();
 
 	const isVideosRoute = $derived(page.route.id === '/videos');
-	const watchLabel = $derived(nav?.watch_label ?? 'Watch the videos');
-	const homeLabel = $derived(nav?.home_label ?? 'Back to the report');
-	const downloadLabel = $derived(nav?.download_label ?? 'Download the report');
+	const reportLabel = $derived(nav?.report_label ?? 'Download the|report');
+	const playbookLabel = $derived(
+		nav?.playbook_label ?? nav?.download_label ?? 'Download the|Practical Playbook'
+	);
+	const watchLabel = $derived(nav?.watch_label ?? 'Watch the|videos');
+	const homeLabel = $derived(nav?.home_label ?? 'Back to the|report');
 
 	const STORYCORPS_URL = 'https://storycorps.org/';
 	const MIC_URL = 'https://www.moreincommon.com/';
 
 	/** In-page hashes must still work from /videos/. */
-	const downloadHref = $derived.by(() => {
-		const href = nav?.download_href?.trim() || '#download-report';
-		return href.startsWith('#') ? `${appPath('/')}${href}` : href;
-	});
+	function hashHref(href: string | undefined, fallback: string): string {
+		const raw = href?.trim() || fallback;
+		return raw.startsWith('#') ? `${appPath('/')}${raw}` : raw;
+	}
+
+	const reportHref = $derived(hashHref(nav?.report_href, '#download-report'));
+	const playbookHref = $derived(
+		hashHref(nav?.playbook_href ?? nav?.download_href, '#download-playbook')
+	);
+
+	/** Full spoken/accessible label (strips `|` line breaks). */
+	function flatLabel(label: string): string {
+		return label.replaceAll('|', ' ').replace(/\s+/g, ' ').trim();
+	}
+
+	/** Two display lines — prefer explicit `|`, else break after “Download the” / “… the”. */
+	function labelLines(label: string): [string, string] {
+		const pipe = label.split('|').map((s) => s.trim());
+		if (pipe.length >= 2 && pipe[0] && pipe[1]) {
+			return [pipe[0], pipe.slice(1).join(' ')];
+		}
+		const download = label.trim().match(/^(Download the)\s+(.+)$/i);
+		if (download?.[1] && download[2]) return [download[1], download[2]];
+		const match = label.trim().match(/^(.*? the)\s+(.+)$/i);
+		if (match?.[1] && match[2]) return [match[1], match[2]];
+		return [label, ''];
+	}
+
+	const reportAria = $derived(flatLabel(reportLabel));
+	const playbookAria = $derived(flatLabel(playbookLabel));
+	const watchAria = $derived(flatLabel(watchLabel));
+	const homeAria = $derived(flatLabel(homeLabel));
+
+	const reportLines = $derived(labelLines(reportLabel));
+	const playbookLines = $derived(labelLines(playbookLabel));
+	const watchLines = $derived(labelLines(watchLabel));
+	const homeLines = $derived(labelLines(homeLabel));
+
+	const BTN_DOWNLOAD = '/media/figma/nav/btn-download.svg';
+	const BTN_WATCH = '/media/figma/nav/btn-watch.svg';
+	const ICON_DOWNLOAD = '/media/figma/nav/icon-download.svg';
+	const ICON_CHECKLIST = '/media/figma/nav/icon-checklist.svg';
+	const ICON_PLAY = '/media/figma/nav/icon-play.svg';
 </script>
 
 <div class="nav-slot">
@@ -51,30 +93,53 @@
 			<nav class="nav__actions" aria-label="Primary">
 				<a
 					class="nav__btn nav__btn--download"
-					href={downloadHref}
-					style:--btn-bg="url({assetUrl('/media/figma/nav/btn-download.svg')})"
+					href={reportHref}
+					aria-label={reportAria}
+					style:--btn-bg="url({assetUrl(BTN_DOWNLOAD)})"
 				>
-					<img src={assetUrl('/media/figma/nav/icon-download.svg')} width="24" height="24" alt="" />
-					<span class="nav__label">{downloadLabel}</span>
+					<img src={assetUrl(ICON_DOWNLOAD)} width="24" height="24" alt="" />
+					<span class="nav__label" aria-hidden="true">
+						<span>{reportLines[0]}</span>
+						{#if reportLines[1]}<span>{reportLines[1]}</span>{/if}
+					</span>
+				</a>
+				<a
+					class="nav__btn nav__btn--download"
+					href={playbookHref}
+					aria-label={playbookAria}
+					style:--btn-bg="url({assetUrl(BTN_DOWNLOAD)})"
+				>
+					<img src={assetUrl(ICON_CHECKLIST)} width="24" height="24" alt="" />
+					<span class="nav__label" aria-hidden="true">
+						<span>{playbookLines[0]}</span>
+						{#if playbookLines[1]}<span>{playbookLines[1]}</span>{/if}
+					</span>
 				</a>
 				{#if isVideosRoute}
 					<a
 						class="nav__btn nav__btn--watch"
 						href={appPath('/')}
-						aria-label={homeLabel}
-						style:--btn-bg="url({assetUrl('/media/figma/nav/btn-watch.svg')})"
+						aria-label={homeAria}
+						style:--btn-bg="url({assetUrl(BTN_WATCH)})"
 					>
 						<Home class="nav__icon" size={24} aria-hidden="true" />
-						<span class="nav__label">{homeLabel}</span>
+						<span class="nav__label" aria-hidden="true">
+							<span>{homeLines[0]}</span>
+							{#if homeLines[1]}<span>{homeLines[1]}</span>{/if}
+						</span>
 					</a>
 				{:else}
 					<a
 						class="nav__btn nav__btn--watch"
 						href={appPath('/videos')}
-						style:--btn-bg="url({assetUrl('/media/figma/nav/btn-watch.svg')})"
+						aria-label={watchAria}
+						style:--btn-bg="url({assetUrl(BTN_WATCH)})"
 					>
-						<img src={assetUrl('/media/figma/nav/icon-play.svg')} width="24" height="24" alt="" />
-						<span class="nav__label">{watchLabel}</span>
+						<img src={assetUrl(ICON_PLAY)} width="24" height="24" alt="" />
+						<span class="nav__label" aria-hidden="true">
+							<span>{watchLines[0]}</span>
+							{#if watchLines[1]}<span>{watchLines[1]}</span>{/if}
+						</span>
 					</a>
 				{/if}
 			</nav>
@@ -108,11 +173,12 @@
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		gap: var(--space-5);
+		gap: var(--space-4);
 		height: 100%;
 		max-width: var(--frame-max);
 		margin-inline: auto;
-		padding-inline: var(--gutter);
+		/* Tight on wide screens (room for 3 CTAs); a little inset on smaller viewports. */
+		padding-inline: clamp(0.5rem, 2vw, 1.25rem);
 	}
 
 	.nav__brand {
@@ -169,7 +235,7 @@
 	.nav__actions {
 		display: flex;
 		align-items: center;
-		gap: var(--space-4);
+		gap: var(--space-2);
 		min-width: 0;
 		flex-shrink: 1;
 	}
@@ -179,10 +245,10 @@
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		gap: var(--space-3);
+		gap: var(--space-2);
 		box-sizing: border-box;
-		min-height: 3.1875rem;
-		padding: 0 0.7rem;
+		min-height: 3.5rem;
+		padding: 0.35rem 0.7rem;
 		border: none;
 		background-color: transparent;
 		background-image: var(--btn-bg);
@@ -190,22 +256,35 @@
 		background-size: 100% 100%;
 		background-repeat: no-repeat;
 		color: var(--color-cream);
-		font-size: 1rem;
+		font-size: 0.8125rem;
 		font-weight: var(--fw-bold);
-		line-height: 1;
+		line-height: 1.15;
 		text-decoration: none;
-		white-space: nowrap;
+		text-align: center;
 		transition:
 			transform 0.15s ease,
 			filter 0.15s ease;
 	}
 
 	.nav__btn--watch {
-		min-width: 14.5rem;
+		min-width: 8.75rem;
 	}
 
 	.nav__btn--download {
-		min-width: 17.25rem;
+		min-width: 9.75rem;
+	}
+
+	.nav__label {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.05em;
+		line-height: 1.15;
+		text-align: left;
+	}
+
+	.nav__label > span {
+		white-space: nowrap;
 	}
 
 	.nav__btn:hover {
@@ -215,9 +294,29 @@
 
 	.nav__btn img,
 	.nav__btn :global(.nav__icon) {
-		width: 1.5rem;
-		height: 1.5rem;
+		width: 1.35rem;
+		height: 1.35rem;
 		flex: none;
+	}
+
+	@media (max-width: 1100px) {
+		.nav__btn--watch,
+		.nav__btn--download {
+			min-width: 3.1875rem;
+			max-width: none;
+			padding: 0 0.875rem;
+			font-size: 0.875rem;
+			white-space: nowrap;
+		}
+
+		.nav__label {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+			white-space: nowrap;
+		}
 	}
 
 	@media (max-width: 960px) {
@@ -231,24 +330,6 @@
 
 		.nav__logo--sc {
 			height: 2.5rem;
-		}
-
-		/* Icon-only CTAs through tablet; Figma labeled min-widths crush the logos. */
-		.nav__btn,
-		.nav__btn--watch,
-		.nav__btn--download {
-			min-width: 3.1875rem;
-			padding: 0 0.875rem;
-			font-size: 0.875rem;
-		}
-
-		.nav__label {
-			position: absolute;
-			width: 1px;
-			height: 1px;
-			overflow: hidden;
-			clip-path: inset(50%);
-			white-space: nowrap;
 		}
 	}
 
@@ -271,6 +352,10 @@
 
 		.nav__divider img {
 			width: 2.25rem;
+		}
+
+		.nav__actions {
+			gap: var(--space-1);
 		}
 	}
 </style>

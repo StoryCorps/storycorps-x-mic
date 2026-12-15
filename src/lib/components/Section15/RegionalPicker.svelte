@@ -55,7 +55,7 @@
 	<div class="picker">
 		<p class={['picker__prompt', stagger && 'picker__prompt--reveal']}>
 			<ClickIcon class="picker__icon" size={22} />
-			<span>Select a market to learn more.</span>
+			<span>Select a market to watch the region-specific videos.</span>
 		</p>
 
 		<ul

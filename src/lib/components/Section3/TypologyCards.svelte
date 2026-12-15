@@ -1,36 +1,19 @@
 <script lang="ts">
 	import { slide } from 'svelte/transition';
 	import { tick } from 'svelte';
-	import {
-		CARDS_REVEAL_DONE,
-		scrollToTypologyRest,
-		typologyBridge
-	} from '#lib/bridge.svelte.ts';
+	import { CARDS_REVEAL_DONE, scrollToTypologyRest } from '#lib/bridge.svelte.ts';
 	import type { Card } from '#lib/content/types.ts';
 	import { assetUrl } from '#lib/paths.ts';
 	import { typologyAccent } from '#lib/typology.ts';
 
 	let { cards = [] }: { cards?: Card[] } = $props();
 
-	const FOCUS = new Set(['uncertain', 'obstructed']);
 	const SLIDE_MS = 220;
 
 	let selectedId = $state<string | null>(null);
 	let cardsEl: HTMLUListElement | undefined = $state();
-	/** Keeps the grid tall enough for one open summary so sticky centering doesn’t jump. */
+	/** Keeps the grid tall enough for one open summary so sticky centering doesn't jump. */
 	let reservePx = $state<number | null>(null);
-
-	/** Lock interaction once morph visibly starts (not merely bridge p > 0). */
-	const morphLocksCards = $derived(
-		typologyBridge.morph > 0 && !typologyBridge.reduced
-	);
-
-	/** Collapse any open card when the Section 3→4 morph scrub begins. */
-	$effect(() => {
-		if (morphLocksCards && selectedId !== null) {
-			selectedId = null;
-		}
-	});
 
 	function cardsFullyOpaque() {
 		const stage = document.getElementById('typology');
@@ -163,7 +146,6 @@
 	}
 
 	function toggle(id: string) {
-		if (morphLocksCards) return;
 		const opening = selectedId !== id;
 		if (!opening) {
 			selectedId = null;
@@ -189,16 +171,10 @@
 	{#each cards as card, i (card.id ?? i)}
 		{@const id = card.id ?? String(i)}
 		{@const open = selectedId === id}
-		{@const isFocus = FOCUS.has(id)}
-		<li class={['cards__item', open && 'cards__item--open', !isFocus && 'cards__item--fade']}>
+		<li class={['cards__item', open && 'cards__item--open']}>
 			<button
 				type="button"
-				class={[
-					'card',
-					open && 'card--open',
-					isFocus && 'card--focus',
-					morphLocksCards && 'card--bridge-locked'
-				]}
+				class={['card', open && 'card--open']}
 				style:--accent={typologyAccent(card.id)}
 				data-typology-id={id}
 				aria-expanded={open}
@@ -237,16 +213,7 @@
 		min-width: 0;
 	}
 
-	.cards__item--fade {
-		opacity: var(--bridge-fade, 1);
-	}
-
-	/* Keep layout; hide while fixed clones scrub. */
-	.card--focus {
-		opacity: var(--bridge-source-o, 1);
-	}
-
-	/* Open card always solid — never inherit partial fade/reveal opacity. */
+	/* Open card always solid — never inherit partial enter-reveal opacity. */
 	.cards__item--open {
 		opacity: 1;
 	}
@@ -259,42 +226,37 @@
 		width: 100%;
 		padding: var(--space-2) var(--space-2) var(--space-3);
 		border: 0;
-		border-top: 5px solid var(--accent);
 		border-radius: var(--radius-card);
-		background: var(--color-white);
-		box-shadow: var(--shadow-card);
+		background: transparent;
 		text-align: center;
 		cursor: pointer;
-		transition:
-			box-shadow 0.2s ease,
-			transform 0.2s ease;
+		transition: transform 0.2s ease;
 	}
 
 	.card:hover {
 		transform: translateY(-2px);
+	}
+
+	.card:hover .card__icon,
+	.card--open .card__icon {
 		box-shadow: var(--shadow-card-active);
 	}
 
-	.card--open {
-		box-shadow: var(--shadow-card-active);
-	}
-
-	.card--bridge-locked {
-		cursor: default;
-	}
-
-	.card--bridge-locked:hover {
-		transform: none;
-		box-shadow: var(--shadow-card);
+	.card--open .card__label {
+		color: var(--accent);
 	}
 
 	.card__icon {
 		display: block;
+		box-sizing: border-box;
 		width: 100%;
 		height: auto;
 		aspect-ratio: 1;
 		object-fit: contain;
-		border-radius: 0.35rem;
+		border: 1px solid var(--accent);
+		border-radius: var(--radius-card);
+		box-shadow: var(--shadow-card);
+		transition: box-shadow 0.2s ease;
 	}
 
 	.card__label {
@@ -306,7 +268,10 @@
 	.card__summary {
 		display: block;
 		width: 100%;
+		margin-top: var(--space-1);
+		padding-block: var(--space-2) 0;
 		padding-inline: var(--space-1);
+		border-top: 1px solid var(--color-line);
 		text-align: left;
 		font-size: var(--fs-sm);
 		font-weight: var(--fw-regular);
@@ -328,11 +293,6 @@
 	@media (prefers-reduced-motion: reduce) {
 		.card {
 			transition: none;
-		}
-
-		.cards__item--fade,
-		.card--focus {
-			opacity: 1;
 		}
 	}
 </style>

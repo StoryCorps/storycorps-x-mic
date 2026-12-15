@@ -15,9 +15,42 @@
 
 	let { data }: PageProps = $props();
 
-	const siteTitle = $derived(data.copy.site_title ?? 'StoryCorps Companion');
+	const siteTitle = $derived(
+		data.copy.site_title ?? 'Shared Purpose: Inspiring Service and Connection Through Storytelling'
+	);
+	const siteDescription = $derived(
+		data.copy.site_description ??
+			'Explore what stories of service can teach us about encouraging Americans to volunteer and connect across differences, with practical tips for creating and sharing content.'
+	);
+	const pageTitle = $derived(`Videos — ${siteTitle}`);
 	const videos = $derived(data.videos ?? []);
 	const count = $derived(data.videoCount ?? videos.length);
+	const ogImage = $derived(
+		new URL(assetUrl('/media/hero/hero-poster.jpg'), appPage.url.origin).href
+	);
+	const canonicalUrl = $derived(`${appPage.url.origin}${appPage.url.pathname}`);
+
+	type LengthFilter = 'all' | 'short' | 'long';
+	type FormatFilter = 'all' | 'animation' | 'documentary';
+	let lengthFilter = $state<LengthFilter>('all');
+	let formatFilter = $state<FormatFilter>('all');
+
+	const filteredVideos = $derived(
+		videos.filter((v) => {
+			const length = (v.variant ?? '').toLowerCase();
+			const format = (v.format ?? '').toLowerCase();
+			const lengthOk = lengthFilter === 'all' || length === lengthFilter;
+			const formatOk = formatFilter === 'all' || format === formatFilter;
+			return lengthOk && formatOk;
+		})
+	);
+
+	const emptyFilterLabel = $derived.by(() => {
+		const parts: string[] = [];
+		if (lengthFilter !== 'all') parts.push(lengthFilter);
+		if (formatFilter !== 'all') parts.push(formatFilter);
+		return parts.length ? parts.join(' ') : '';
+	});
 
 	const copyPage = $derived(data.copy.videos_page ?? {});
 	const headline = $derived(copyPage.headline ?? 'Watch the stories');
@@ -88,6 +121,16 @@
 		if (!id) return;
 		const match = videos.find((v) => v.id === id);
 		if (!match) return;
+
+		const variant = (match.variant ?? '').toLowerCase();
+		if (variant === 'short' || variant === 'long') {
+			lengthFilter = variant;
+		}
+		const format = (match.format ?? '').toLowerCase();
+		if (format === 'animation' || format === 'documentary') {
+			formatFilter = format;
+		}
+
 		if (activeVideo?.id === match.id && videoOpen) return;
 		activeVideo = {
 			id: match.id,
@@ -124,7 +167,18 @@
 </script>
 
 <svelte:head>
-	<title>Videos — {siteTitle}</title>
+	<title>{pageTitle}</title>
+	<meta name="description" content={siteDescription} />
+	<link rel="canonical" href={canonicalUrl} />
+	<meta property="og:title" content={pageTitle} />
+	<meta property="og:description" content={siteDescription} />
+	<meta property="og:type" content="website" />
+	<meta property="og:url" content={canonicalUrl} />
+	<meta property="og:image" content={ogImage} />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content={pageTitle} />
+	<meta name="twitter:description" content={siteDescription} />
+	<meta name="twitter:image" content={ogImage} />
 </svelte:head>
 
 <Nav nav={data.copy.nav} />
@@ -156,86 +210,152 @@
 		</header>
 
 		{#if videos.length > 0}
-			<ul class="cards">
-				{#each videos as video, i (video.id)}
-					{@const frame = frameFor(i)}
-					{@const clipId = `video-clip-${video.id}`}
-					<li class="item">
-						<button
-							type="button"
-							class="card"
-							aria-label={`Play ${video.title}`}
-							onclick={() => openVideo(video)}
-						>
-							<span class="card__frame" style:--frame-aspect="{frame.width} / {frame.height}">
-								{#if video.poster}
-									<img
-										class="card__photo"
-										src={assetUrl(video.poster)}
-										alt=""
-										loading="lazy"
-										style:object-position={objectPosition}
-										style:clip-path={`url(#${clipId})`}
-									/>
-								{:else}
-									<span
-										class="card__photo card__photo--empty"
-										style:--tint={frame.stroke}
-										style:clip-path={`url(#${clipId})`}
-									></span>
-								{/if}
+			<div class="filters">
+				<div class="filter" role="group" aria-label="Video length">
+					<button
+						type="button"
+						class="filter__option"
+						aria-pressed={lengthFilter === 'all'}
+						onclick={() => (lengthFilter = 'all')}
+					>
+						All lengths
+					</button>
+					<button
+						type="button"
+						class="filter__option"
+						aria-pressed={lengthFilter === 'short'}
+						onclick={() => (lengthFilter = 'short')}
+					>
+						Short
+					</button>
+					<button
+						type="button"
+						class="filter__option"
+						aria-pressed={lengthFilter === 'long'}
+						onclick={() => (lengthFilter = 'long')}
+					>
+						Long
+					</button>
+				</div>
 
-								<svg
-									class="card__svg"
-									viewBox={frame.viewBox}
-									preserveAspectRatio="none"
-									xmlns="http://www.w3.org/2000/svg"
-									aria-hidden="true"
-								>
-									<defs>
-										<clipPath id={clipId} clipPathUnits="objectBoundingBox">
-											<path
-												d={frame.d}
-												transform="scale({1 / frame.width}, {1 / frame.height})"
-											/>
-										</clipPath>
-									</defs>
-									<path
-										d={frame.d}
-										fill="none"
-										stroke={frame.stroke}
-										stroke-width={frame.strokeWidth}
-										stroke-linecap="round"
-										stroke-linejoin="round"
-										vector-effect="non-scaling-stroke"
-									/>
-								</svg>
+				<div class="filter" role="group" aria-label="Video format">
+					<button
+						type="button"
+						class="filter__option"
+						aria-pressed={formatFilter === 'all'}
+						onclick={() => (formatFilter = 'all')}
+					>
+						All formats
+					</button>
+					<button
+						type="button"
+						class="filter__option"
+						aria-pressed={formatFilter === 'animation'}
+						onclick={() => (formatFilter = 'animation')}
+					>
+						Animation
+					</button>
+					<button
+						type="button"
+						class="filter__option"
+						aria-pressed={formatFilter === 'documentary'}
+						onclick={() => (formatFilter = 'documentary')}
+					>
+						Documentary
+					</button>
+				</div>
+			</div>
 
-								<span class="card__play" aria-hidden="true">
-									<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-										<path
-											d="M32 9.99962C45 8.99962 55 18.9996 54 31.9996C53 44.9996 44 54.9996 32 53.9996C19 52.9996 9.00001 43.9996 10 31.9996C11 18.9996 20 10.9996 32 9.99962Z"
-											fill="#F5F0E8"
-											stroke="#303E48"
-											stroke-width="2"
-											stroke-linecap="round"
-											stroke-linejoin="round"
+			{#if filteredVideos.length > 0}
+				<ul class="cards">
+					{#each filteredVideos as video, i (video.id)}
+						{@const frame = frameFor(i)}
+						{@const clipId = `video-clip-${video.id}`}
+						<li class="item">
+							<button
+								type="button"
+								class="card"
+								aria-label={`Play ${video.title}`}
+								onclick={() => openVideo(video)}
+							>
+								<span class="card__frame" style:--frame-aspect="{frame.width} / {frame.height}">
+									{#if video.poster}
+										<img
+											class="card__photo"
+											src={assetUrl(video.poster)}
+											alt=""
+											loading="lazy"
+											style:object-position={objectPosition}
+											style:clip-path={`url(#${clipId})`}
 										/>
+									{:else}
+										<span
+											class="card__photo card__photo--empty"
+											style:--tint={frame.stroke}
+											style:clip-path={`url(#${clipId})`}
+										></span>
+									{/if}
+
+									<svg
+										class="card__svg"
+										viewBox={frame.viewBox}
+										preserveAspectRatio="none"
+										xmlns="http://www.w3.org/2000/svg"
+										aria-hidden="true"
+									>
+										<defs>
+											<clipPath id={clipId} clipPathUnits="objectBoundingBox">
+												<path
+													d={frame.d}
+													transform="scale({1 / frame.width}, {1 / frame.height})"
+												/>
+											</clipPath>
+										</defs>
 										<path
-											d="M27 23.0002C27 28.0002 26 36.0002 27 41.0002C27 42.0002 28 42.0002 29 41.0002C34 38.0002 39 35.0002 42 33.0002C43 32.0002 43 31.0002 42 30.0002C38 28.0002 33 25.0002 29 22.0002C28 21.0002 27 22.0002 27 23.0002Z"
-											stroke="#303E48"
-											stroke-width="2"
+											d={frame.d}
+											fill="none"
+											stroke={frame.stroke}
+											stroke-width={frame.strokeWidth}
 											stroke-linecap="round"
 											stroke-linejoin="round"
+											vector-effect="non-scaling-stroke"
 										/>
 									</svg>
+
+									<span class="card__play" aria-hidden="true">
+										<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+											<path
+												d="M32 9.99962C45 8.99962 55 18.9996 54 31.9996C53 44.9996 44 54.9996 32 53.9996C19 52.9996 9.00001 43.9996 10 31.9996C11 18.9996 20 10.9996 32 9.99962Z"
+												fill="#F5F0E8"
+												stroke="#303E48"
+												stroke-width="2"
+												stroke-linecap="round"
+												stroke-linejoin="round"
+											/>
+											<path
+												d="M27 23.0002C27 28.0002 26 36.0002 27 41.0002C27 42.0002 28 42.0002 29 41.0002C34 38.0002 39 35.0002 42 33.0002C43 32.0002 43 31.0002 42 30.0002C38 28.0002 33 25.0002 29 22.0002C28 21.0002 27 22.0002 27 23.0002Z"
+												stroke="#303E48"
+												stroke-width="2"
+												stroke-linecap="round"
+												stroke-linejoin="round"
+											/>
+										</svg>
+									</span>
 								</span>
-							</span>
-							<span class="card__label">{video.title}</span>
-						</button>
-					</li>
-				{/each}
-			</ul>
+								<span class="card__label">{video.title}</span>
+							</button>
+						</li>
+					{/each}
+				</ul>
+			{:else}
+				<p class="filters__empty">
+					{#if emptyFilterLabel}
+						No {emptyFilterLabel} videos match these filters.
+					{:else}
+						No videos match these filters.
+					{/if}
+				</p>
+			{/if}
 		{:else}
 			<p>No videos yet.</p>
 		{/if}
@@ -333,6 +453,72 @@
 
 	.intro__body :global(strong) {
 		font-weight: var(--fw-bold);
+	}
+
+	.filters {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-3) var(--space-4);
+	}
+
+	.filter {
+		display: inline-flex;
+		width: fit-content;
+		max-width: 100%;
+		border: 2px solid var(--color-charcoal);
+	}
+
+	.filter__option {
+		flex: 1 1 auto;
+		min-width: 4.75rem;
+		margin: 0;
+		padding: var(--space-2) var(--space-4);
+		border: 0;
+		background: transparent;
+		color: var(--color-charcoal);
+		font: inherit;
+		font-size: var(--fs-sm);
+		font-weight: var(--fw-semibold);
+		line-height: 1.25;
+		cursor: pointer;
+		white-space: nowrap;
+	}
+
+	.filter__option + .filter__option {
+		border-left: 2px solid var(--color-charcoal);
+	}
+
+	.filter__option[aria-pressed='true'] {
+		background: var(--color-charcoal);
+		color: var(--color-cream);
+	}
+
+	.filter__option:focus-visible {
+		outline: 2px solid var(--color-oxblood);
+		outline-offset: 2px;
+		z-index: 1;
+	}
+
+	.filters__empty {
+		margin: 0;
+		font-size: var(--fs-body);
+		line-height: var(--lh-body);
+		color: var(--color-charcoal);
+	}
+
+	@media (max-width: 720px) {
+		.filter {
+			width: 100%;
+		}
+
+		.filter__option {
+			flex: 1 1 0;
+			min-width: 0;
+			padding-inline: var(--space-2);
+			text-align: center;
+			white-space: normal;
+		}
 	}
 
 	.divider {

@@ -66,6 +66,7 @@ export type Section = {
 	chart_label?: string;
 	cta_label?: string;
 	cta_href?: string;
+	ctas?: { id?: string; label?: string; href?: string; icon?: string }[];
 	cta_note?: string;
 	quotes?: Quote[];
 	bars?: Bar[];
@@ -74,12 +75,19 @@ export type Section = {
 	markets?: Market[];
 };
 
+export type VideoLength = 'short' | 'long';
+export type VideoFormat = 'animation' | 'documentary';
+
 export type VideoItem = {
 	id?: string;
 	title?: string;
 	description?: string;
+	/** Story grouping (shared poster / person). */
 	cluster?: string;
-	variant?: string;
+	/** Cut length — used by the videos page short/long filter. */
+	variant?: VideoLength | string;
+	/** Storytelling style — animation vs documentary (montage counts as documentary). */
+	format?: VideoFormat | string;
 	src?: string;
 	poster?: string;
 };
@@ -88,9 +96,14 @@ export type SiteCopy = {
 	site_title?: string;
 	site_description?: string;
 	nav?: {
+		report_label?: string;
+		report_href?: string;
+		playbook_label?: string;
+		playbook_href?: string;
 		watch_label?: string;
 		watch_href?: string;
 		home_label?: string;
+		/** @deprecated Prefer report_label / playbook_label. */
 		download_label?: string;
 		download_href?: string;
 	};

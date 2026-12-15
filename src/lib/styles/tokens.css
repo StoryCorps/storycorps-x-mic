@@ -13,15 +13,15 @@
 
 	/* Typology accents — stroke colors from static/media/typology/*.svg */
 	--type-dismissive: #333482;
-	--type-reluctant: #c1ac23;
-	--type-uncertain: #427a9e;
-	--type-open: #469fc2;
-	--type-obstructed: #508b7e;
-	--type-eager: #9e3678;
+	--type-reluctant: #427a9e;
+	--type-uncertain: #469fc2;
+	--type-open: #508b7e;
+	--type-obstructed: #9e3678;
+	--type-eager: #c1ac23;
 
 	/* Quote tints — soft fills from typology SVGs */
-	--quote-uncertain-line: #c6d7df;
-	--quote-obstructed-line: #cedfdb;
+	--quote-uncertain-line: #d0ebf4;
+	--quote-obstructed-line: #e0c3d6;
 
 	/* Type */
 	--font-sans: 'Montserrat', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;

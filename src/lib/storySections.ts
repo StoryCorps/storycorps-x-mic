@@ -22,7 +22,7 @@ export function sectionIdsForStage(stageId: string): string[] {
 	return [stageId];
 }
 
-/** All narrative section ids in story order (17 when the chart stage is present). */
+/** All narrative section ids in story order (20 when the chart stage is present). */
 export function listLogicalSectionIds(root: ParentNode = document): string[] {
 	return listStageElements(root).flatMap((el) => sectionIdsForStage(el.id));
 }
@@ -58,7 +58,7 @@ export type ActiveLogicalSection = {
 
 /**
  * Active narrative section using the same focus-line as SectionDebug,
- * expanded so the survey chart reports the current beat among 17 sections.
+ * expanded so the survey chart reports the current beat among 20 sections.
  */
 export function activeLogicalSection(vh: number): ActiveLogicalSection | null {
 	if (typeof document === 'undefined' || vh <= 0) return null;

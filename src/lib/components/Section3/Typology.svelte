@@ -173,13 +173,10 @@
 		will-change: auto;
 	}
 
-	/*
-	 * Extra hold below the grid on mobile so the chip morph doesn’t start
-	 * until cards are fully in view and there’s room to expand one.
-	 */
+	/* Room below the grid on mobile when a card expands. */
 	@media (max-width: 720px) {
 		.typology {
-			padding-bottom: min(42vh, 22rem);
+			padding-bottom: min(28vh, 16rem);
 		}
 	}
 

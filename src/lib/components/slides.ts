@@ -3,6 +3,8 @@ import type { Section } from '#lib/content/types.ts';
 import type { SlideProps } from './shared/slide.ts';
 
 import LearnAcrossDifference from './Section2/LearnAcrossDifference.svelte';
+import StoriesLeadIn from './Section2/StoriesLeadIn.svelte';
+import WhatWeLearned from './Section2/WhatWeLearned.svelte';
 import Typology from './Section3/Typology.svelte';
 import FocusGroups from './Section4/FocusGroups.svelte';
 import ConnectionParts from './Section5/ConnectionParts.svelte';
@@ -16,11 +18,13 @@ import RegionalCtr from './Section16/RegionalCtr.svelte';
 import Close from './Section17/Close.svelte';
 
 /**
- * Slides keyed by ArchieML slug (report order = Section1…Section17).
+ * Slides keyed by ArchieML slug (report order = Section1…Section20).
  * Hero, ExperimentSetup, and PositiveDifference are rendered directly on the page.
  */
 export const SLIDES_BY_SLUG = {
+	'stories-contributing': StoriesLeadIn,
 	'learn-across-difference': LearnAcrossDifference,
+	'what-we-learned': WhatWeLearned,
 	typology: Typology,
 	'focus-groups': FocusGroups,
 	'connection-parts': ConnectionParts,
@@ -31,6 +35,7 @@ export const SLIDES_BY_SLUG = {
 	'next-steps': NextSteps,
 	'regional-markets': RegionalMarkets,
 	'regional-ctr': RegionalCtr,
+	'putting-into-practice': WhatWeLearned,
 	close: Close
 } as const satisfies Record<string, Component<SlideProps>>;
 

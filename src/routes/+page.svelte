@@ -8,19 +8,25 @@
 	import ExperimentChartBridge from '#lib/components/shared/ExperimentChartBridge.svelte';
 	import SquiggleDivider from '#lib/components/shared/SquiggleDivider.svelte';
 	import SurveyHeader from '#lib/components/shared/SurveyHeader.svelte';
-	import TypologyFocusBridge from '#lib/components/shared/TypologyFocusBridge.svelte';
 	import Hero from '#lib/components/Section1/Hero.svelte';
 	import ExperimentSetup from '#lib/components/Section8/ExperimentSetup.svelte';
 	import PositiveDifference from '#lib/components/Section9/PositiveDifference.svelte';
 	import { slideFor } from '#lib/components/slides.ts';
 	import { resolveSectionLayout } from '#lib/content/layoutTypes.ts';
+	import { page as appPage } from '$app/state';
 	import { assetUrl } from '#lib/paths.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
 
 	const copy = $derived(data.copy);
-	const title = $derived(copy.site_title ?? 'StoryCorps Companion');
+	const title = $derived(
+		copy.site_title ?? 'Shared Purpose: Inspiring Service and Connection Through Storytelling'
+	);
+	const description = $derived(
+		copy.site_description ??
+			'Explore what stories of service can teach us about encouraging Americans to volunteer and connect across differences, with practical tips for creating and sharing content.'
+	);
 	const sections = $derived(copy.sections ?? []);
 
 	const hero = $derived(data.layout?.sections?.hero?.media);
@@ -29,6 +35,8 @@
 		webm: assetUrl(hero?.srcWebm || '/media/hero/hero-loop.webm'),
 		poster: assetUrl(hero?.poster || '/media/hero/hero-poster.jpg')
 	});
+	const ogImage = $derived(new URL(heroMedia.poster, appPage.url.origin).href);
+	const canonicalUrl = $derived(appPage.url.href);
 
 	/** "Quantitative Survey" banner reuses the methods column title. */
 	const surveyTitle = $derived(
@@ -67,15 +75,22 @@
 
 <svelte:head>
 	<title>{title}</title>
-	{#if copy.site_description}
-		<meta name="description" content={copy.site_description} />
-	{/if}
+	<meta name="description" content={description} />
+	<link rel="canonical" href={canonicalUrl} />
+	<meta property="og:title" content={title} />
+	<meta property="og:description" content={description} />
+	<meta property="og:type" content="website" />
+	<meta property="og:url" content={canonicalUrl} />
+	<meta property="og:image" content={ogImage} />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content={title} />
+	<meta name="twitter:description" content={description} />
+	<meta name="twitter:image" content={ogImage} />
 </svelte:head>
 
 <Nav nav={copy.nav} />
 <FixedSource />
 <SectionDebug />
-<TypologyFocusBridge />
 <SurveyHeader title={surveyTitle} />
 <ExperimentChartBridge />
 

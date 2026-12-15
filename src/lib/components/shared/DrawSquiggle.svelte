@@ -173,6 +173,8 @@
 		flip = false,
 		rotate = 0,
 		stretch = false,
+		/** Draw from path end → start (for paths whose `d` begins at the visual bottom). */
+		reverse = false,
 		stroke = '#f5f0e8',
 		class: className
 	}: {
@@ -200,6 +202,11 @@
 		rotate?: number;
 		/** Ignore native aspect; stretch path into width×height box. */
 		stretch?: boolean;
+		/**
+		 * Reveal from the path’s end instead of its start. Use when the SVG `d`
+		 * begins at the visual bottom (e.g. `positiveTl`) so the stroke draws top-down.
+		 */
+		reverse?: boolean;
 		/** Stroke color (defaults to cream for hero / dark panels). */
 		stroke?: string;
 		class?: ClassValue;
@@ -242,6 +249,7 @@
 			length > 0 && 'is-ready',
 			length > 0 && !reduced && drive === 'instant' && 'is-instant',
 			length > 0 && drive === 'progress' && 'is-progress',
+			reverse && 'is-reverse',
 			reduced && 'is-static'
 		]}
 		d={spec.d}
@@ -287,14 +295,24 @@
 		animation: squiggle-draw var(--dur) cubic-bezier(0.45, 0, 0.2, 1) var(--delay) forwards;
 	}
 
+	.squiggle__path.is-instant.is-reverse {
+		stroke-dashoffset: calc(var(--len) * -1);
+		animation-name: squiggle-draw-reverse;
+	}
+
 	/*
 	 * Progress: map ancestor `--p` through [from, to] → --draw 0→1,
-	 * then dashoffset = len * (1 - draw).
+	 * then dashoffset = len * (1 - draw). Reverse uses negative offset so the
+	 * stroke reveals from path end → start.
 	 */
 	.squiggle__path.is-progress {
 		stroke-dasharray: var(--len);
 		--draw: clamp(0, (var(--p, 0) - var(--draw-from)) / var(--draw-span), 1);
 		stroke-dashoffset: calc(var(--len) * (1 - var(--draw)));
+	}
+
+	.squiggle__path.is-progress.is-reverse {
+		stroke-dashoffset: calc(var(--len) * (var(--draw) - 1));
 	}
 
 	.squiggle__path.is-static {
@@ -303,6 +321,15 @@
 	}
 
 	@keyframes squiggle-draw {
+		to {
+			stroke-dashoffset: 0;
+		}
+	}
+
+	@keyframes squiggle-draw-reverse {
+		from {
+			stroke-dashoffset: calc(var(--len) * -1);
+		}
 		to {
 			stroke-dashoffset: 0;
 		}

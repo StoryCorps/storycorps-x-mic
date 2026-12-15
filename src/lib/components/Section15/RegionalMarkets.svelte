@@ -29,7 +29,7 @@
 	progressMode="enter"
 >
 	{#snippet decor()}
-		<div class="flourish flourish--tl" aria-hidden="true">
+		<div class="flourish flourish--tr" aria-hidden="true">
 			<DrawSquiggle
 				drive="progress"
 				shape="positiveTl"
@@ -37,6 +37,7 @@
 				width="clamp(14rem, 32vw, 24rem)"
 				from={revealSquiggleFrom}
 				to={revealSquiggleTo}
+				flip
 			/>
 		</div>
 	{/snippet}
@@ -58,10 +59,10 @@
 </SectionShell>
 
 <style>
-	.flourish--tl {
+	.flourish--tr {
 		position: absolute;
 		top: clamp(3.5rem, 8vh, 6rem);
-		left: 0;
+		right: 0;
 		pointer-events: none;
 		z-index: 0;
 	}
@@ -90,7 +91,7 @@
 	}
 
 	@media (max-width: 720px) {
-		.flourish--tl {
+		.flourish--tr {
 			display: none;
 		}
 	}

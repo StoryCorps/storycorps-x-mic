@@ -191,6 +191,19 @@ mark,
 	color: var(--color-white);
 }
 
+/* Typology names as colored bold text (no highlighter fill). */
+.type-name {
+	font-weight: var(--fw-bold);
+}
+
+.type-name--uncertain {
+	color: var(--type-uncertain);
+}
+
+.type-name--obstructed {
+	color: var(--type-obstructed);
+}
+
 /* Same rectangular highlighter for full-sentence bands. */
 .highlight-lines {
 	background: var(--color-charcoal);

@@ -156,13 +156,14 @@
 			};
 		}
 
-		// Methods has scrolled away — keep the sticky banner through survey slides.
+		// Methods source gone from layout — keep banner in the survey block only.
+		// Past the survey, restore restO so later MethodColumns (e.g. lessons) show.
 		if (!source) {
 			return {
 				reduced: false,
 				p: inBlock ? 1 : 0,
-				restO: 0,
-				sourceO: 0,
+				restO: inBlock ? 0 : 1,
+				sourceO: inBlock ? 0 : 1,
 				headerO: inBlock ? 1 : 0,
 				slide: 1,
 				clone: null
@@ -202,9 +203,10 @@
 
 		return {
 			reduced: false,
-			p,
-			restO,
-			sourceO: yPinned ? 0 : 1,
+			p: inBlock ? p : 0,
+			/* Once past the survey slides, don't leave --survey-rest-o at 0 on :root. */
+			restO: inBlock ? restO : 1,
+			sourceO: inBlock ? (yPinned ? 0 : 1) : 1,
 			headerO: landed && inBlock ? 1 : 0,
 			slide,
 			clone

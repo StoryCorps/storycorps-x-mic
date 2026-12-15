@@ -149,10 +149,12 @@
 
 	.stat-slide__label {
 		margin: var(--space-4) 0 0;
-		font-size: clamp(1.05rem, 0.9rem + 0.55vw, 1.375rem);
-		font-weight: var(--fw-semibold);
-		line-height: 1.35;
+		font-size: var(--fs-body);
+		font-weight: var(--fw-regular);
+		line-height: var(--lh-body);
 		text-align: left;
+		text-wrap: pretty;
+		color: var(--color-charcoal);
 		--reveal-o: var(--in-label);
 	}
 

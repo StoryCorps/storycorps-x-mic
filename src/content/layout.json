@@ -42,11 +42,32 @@
 			},
 			"textOnMedia": true
 		},
-		"learn-across-difference": {
+		"stories-contributing": {
 			"_section": 2,
 			"treatment": "stage",
+			"squiggleBefore": true,
+			"squiggle": {
+				"variant": "meander",
+				"tone": "oxblood"
+			},
+			"stage": {
+				"height": "120svh",
+				"mode": "flow"
+			},
+			"panel": {
+				"tone": "transparent",
+				"align": "center",
+				"width": "wide"
+			}
+		},
+		"learn-across-difference": {
+			"_section": 3,
+			"treatment": "stage",
 			"squiggleBefore": false,
-			"squiggle": { "variant": "spiral", "tone": "oxblood" },
+			"squiggle": {
+				"variant": "spiral",
+				"tone": "oxblood"
+			},
 			"stage": {
 				"height": "130svh",
 				"mode": "flow"
@@ -59,18 +80,39 @@
 				"width": "narrow"
 			}
 		},
-		"typology": {
-			"_section": 3,
+		"what-we-learned": {
+			"_section": 4,
 			"treatment": "stage",
 			"squiggleBefore": true,
-			"squiggle": { "variant": "wave", "tone": "charcoal" },
+			"squiggle": {
+				"variant": "wave",
+				"tone": "olive"
+			},
+			"stage": {
+				"height": "180svh",
+				"mode": "flow"
+			},
+			"panel": {
+				"tone": "transparent",
+				"align": "center",
+				"width": "wide"
+			}
+		},
+		"typology": {
+			"_section": 5,
+			"treatment": "stage",
+			"squiggleBefore": true,
+			"squiggle": {
+				"variant": "wave",
+				"tone": "charcoal"
+			},
 			"stage": {
 				"height": "130svh",
 				"mode": "flow"
 			}
 		},
 		"focus-groups": {
-			"_section": 4,
+			"_section": 6,
 			"treatment": "stage",
 			"squiggleBefore": false,
 			"stage": {
@@ -93,10 +135,13 @@
 			"textOnMedia": true
 		},
 		"connection-parts": {
-			"_section": 5,
+			"_section": 7,
 			"treatment": "stage",
 			"squiggleBefore": true,
-			"squiggle": { "variant": "meander", "tone": "olive" },
+			"squiggle": {
+				"variant": "meander",
+				"tone": "olive"
+			},
 			"stage": {
 				"height": "140svh",
 				"mode": "flow"
@@ -110,10 +155,13 @@
 			}
 		},
 		"belonging": {
-			"_section": 6,
+			"_section": 8,
 			"treatment": "stage",
 			"squiggleBefore": true,
-			"squiggle": { "variant": "loop-left", "tone": "oxblood" },
+			"squiggle": {
+				"variant": "loop-left",
+				"tone": "oxblood"
+			},
 			"stage": {
 				"height": "140svh",
 				"mode": "flow"
@@ -127,17 +175,20 @@
 			}
 		},
 		"methods": {
-			"_section": 7,
+			"_section": 9,
 			"treatment": "stage",
 			"squiggleBefore": true,
-			"squiggle": { "variant": "ribbon", "tone": "olive" },
+			"squiggle": {
+				"variant": "ribbon",
+				"tone": "olive"
+			},
 			"stage": {
 				"height": "140svh",
 				"mode": "flow"
 			}
 		},
 		"experiment-setup": {
-			"_section": 8,
+			"_section": 10,
 			"treatment": "stage",
 			"squiggleBefore": false,
 			"stage": {
@@ -146,9 +197,9 @@
 			}
 		},
 		"positive-difference": {
-			"_section": 9,
+			"_section": 11,
 			"squiggleBefore": false,
-			"_comment": "Beats 1–3 (positive-difference → community-involvement → comfort-volunteering) share one sticky stage.",
+			"_comment": "Beats 1\u20133 (positive-difference \u2192 community-involvement \u2192 comfort-volunteering) share one sticky stage.",
 			"treatment": "stage",
 			"stage": {
 				"height": "320svh",
@@ -166,8 +217,8 @@
 			}
 		},
 		"community-involvement": {
-			"_section": 10,
-			"_comment": "Content only — beat 2 inside PositiveDifference (no own stage).",
+			"_section": 12,
+			"_comment": "Content only \u2014 beat 2 inside PositiveDifference (no own stage).",
 			"treatment": "stage",
 			"squiggleBefore": false,
 			"stage": {
@@ -176,8 +227,8 @@
 			}
 		},
 		"comfort-volunteering": {
-			"_section": 11,
-			"_comment": "Content only — beat 3 inside PositiveDifference (no own stage).",
+			"_section": 13,
+			"_comment": "Content only \u2014 beat 3 inside PositiveDifference (no own stage).",
 			"treatment": "stage",
 			"squiggleBefore": false,
 			"stage": {
@@ -186,10 +237,13 @@
 			}
 		},
 		"audrey": {
-			"_section": 12,
+			"_section": 14,
 			"treatment": "stage",
 			"squiggleBefore": true,
-			"squiggle": { "variant": "loop-right", "tone": "oxblood" },
+			"squiggle": {
+				"variant": "loop-right",
+				"tone": "oxblood"
+			},
 			"stage": {
 				"height": "auto",
 				"mode": "flow"
@@ -201,10 +255,13 @@
 			}
 		},
 		"large-quotes": {
-			"_section": 13,
+			"_section": 15,
 			"treatment": "stage",
 			"squiggleBefore": true,
-			"squiggle": { "variant": "spiral", "tone": "charcoal" },
+			"squiggle": {
+				"variant": "spiral",
+				"tone": "charcoal"
+			},
 			"stage": {
 				"height": "auto",
 				"mode": "flow"
@@ -216,10 +273,13 @@
 			}
 		},
 		"next-steps": {
-			"_section": 14,
+			"_section": 16,
 			"treatment": "stage",
 			"squiggleBefore": true,
-			"squiggle": { "variant": "meander", "tone": "oxblood" },
+			"squiggle": {
+				"variant": "meander",
+				"tone": "oxblood"
+			},
 			"stage": {
 				"height": "auto",
 				"mode": "flow"
@@ -231,10 +291,13 @@
 			}
 		},
 		"regional-markets": {
-			"_section": 15,
+			"_section": 17,
 			"treatment": "stage",
 			"squiggleBefore": true,
-			"squiggle": { "variant": "wave", "tone": "olive" },
+			"squiggle": {
+				"variant": "wave",
+				"tone": "olive"
+			},
 			"stage": {
 				"height": "125svh",
 				"mode": "flow"
@@ -246,10 +309,13 @@
 			}
 		},
 		"regional-ctr": {
-			"_section": 16,
+			"_section": 18,
 			"treatment": "stage",
 			"squiggleBefore": true,
-			"squiggle": { "variant": "ribbon", "tone": "charcoal" },
+			"squiggle": {
+				"variant": "ribbon",
+				"tone": "charcoal"
+			},
 			"stage": {
 				"height": "125svh",
 				"mode": "flow"
@@ -260,8 +326,26 @@
 				"width": "wide"
 			}
 		},
+		"putting-into-practice": {
+			"_section": 19,
+			"treatment": "stage",
+			"squiggleBefore": true,
+			"squiggle": {
+				"variant": "meander",
+				"tone": "oxblood"
+			},
+			"stage": {
+				"height": "180svh",
+				"mode": "flow"
+			},
+			"panel": {
+				"tone": "transparent",
+				"align": "center",
+				"width": "wide"
+			}
+		},
 		"close": {
-			"_section": 17,
+			"_section": 20,
 			"treatment": "stage",
 			"squiggleBefore": false,
 			"stage": {

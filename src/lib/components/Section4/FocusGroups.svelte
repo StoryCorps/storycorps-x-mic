@@ -2,7 +2,6 @@
 	import QuoteList from '#lib/components/shared/QuoteList.svelte';
 	import RichText from '#lib/components/shared/RichText.svelte';
 	import SectionShell from '#lib/components/shared/SectionShell.svelte';
-	import TypologyChip from '#lib/components/shared/TypologyChip.svelte';
 	import type { SlideProps } from '#lib/components/shared/slide.ts';
 	import { assetUrl } from '#lib/paths.ts';
 
@@ -18,18 +17,17 @@
 	reveal="immediate"
 >
 	<div class="focus">
-		<h2 class="focus__title">
-			<span class="focus__title-text">Our focus: the</span>
-			<TypologyChip id="uncertain" label="Uncertain" icon="/media/typology/Uncertain.svg" />
-			<span class="focus__title-text">and the</span>
-			<TypologyChip id="obstructed" label="Obstructed" icon="/media/typology/Obstructed.svg" />
-		</h2>
+		{#if section.headline}
+			<h2 class="focus__title">{section.headline}</h2>
+		{/if}
 
 		<div class="focus__intro">
 			<div class="focus__split">
-				<p class="focus__body lead">
-					<RichText text={section.body} />
-				</p>
+				{#if section.body}
+					<p class="focus__body lead">
+						<RichText text={section.body} />
+					</p>
+				{/if}
 				{#if section.background}
 					<img
 						class="focus__blob"
@@ -58,32 +56,13 @@
 	}
 
 	.focus__title {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		justify-content: center;
-		gap: 0.45rem 0.55rem;
 		width: min(100%, var(--column));
 		margin: 0 auto;
 		font-size: var(--fs-h2);
 		font-weight: var(--fw-bold);
-		line-height: 1.35;
+		line-height: var(--lh-tight);
 		text-align: center;
-	}
-
-	.focus__title-text {
-		white-space: nowrap;
-	}
-
-	/* Invisible until morph lands; still laid out so bridge can measure. */
-	.focus__title :global([data-chip-id]) {
-		opacity: var(--bridge-chip-o, 0);
-	}
-
-	.focus__intro {
-		opacity: var(--bridge-drop, 0);
-		transform: translate3d(0, calc((1 - var(--bridge-drop, 0)) * 1.75rem), 0);
-		will-change: opacity, transform;
+		text-wrap: balance;
 	}
 
 	.focus__split {
@@ -128,15 +107,6 @@
 
 		.focus__title {
 			font-size: clamp(1.35rem, 1rem + 1.5vw, 2rem);
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.focus__title :global([data-chip-id]),
-		.focus__intro {
-			opacity: 1;
-			transform: none;
-			will-change: auto;
 		}
 	}
 </style>

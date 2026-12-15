@@ -16,6 +16,86 @@
 	const FRAME_PATH =
 		'M869.96 79.2613C877.026 239.851 862.894 408.088 869.96 568.678C869.96 618.384 853.472 645.149 822.851 645.149C589.659 652.796 365.89 633.678 149.187 645.149C102.077 648.973 78.5227 671.914 64.3899 641.325C52.6126 614.56 80.8782 583.972 95.011 614.56C106.788 641.325 54.968 656.62 21.9915 637.502C0.79227 622.208 3.14774 583.972 3.14774 530.442C-1.56319 377.499 10.2142 224.557 3.14776 79.2612C0.792296 25.7313 21.9915 2.7899 59.679 2.7899C283.448 10.437 507.218 -4.85721 730.987 6.61349C785.163 10.4371 818.14 -1.03363 841.694 2.78993C860.538 6.6135 869.96 29.5549 869.96 79.2613Z';
 
+	const CTA_BTN_DOWNLOAD = '/media/figma/nav/btn-download.svg';
+	const CTA_BTN_WATCH = '/media/figma/nav/btn-watch.svg';
+	const CTA_ICON_DOWNLOAD = '/media/figma/nav/icon-download.svg';
+	const CTA_ICON_CHECKLIST = '/media/figma/nav/icon-checklist.svg';
+	const CTA_ICON_PLAY = '/media/figma/nav/icon-play.svg';
+
+	function isWatchCta(href?: string, label?: string): boolean {
+		const h = (href ?? '').toLowerCase();
+		return h.includes('video') || (label ?? '').includes('Watch');
+	}
+
+	function isPlaybookCta(href?: string, label?: string): boolean {
+		return `${href ?? ''} ${label ?? ''}`.toLowerCase().includes('playbook');
+	}
+
+	function flatLabel(label: string): string {
+		return label.replaceAll('|', ' ').replace(/\s+/g, ' ').trim();
+	}
+
+	/** Two display lines — prefer explicit `|`, else break after “Download the”. */
+	function labelLines(label: string): [string, string] {
+		const pipe = label.split('|').map((s) => s.trim());
+		if (pipe.length >= 2 && pipe[0] && pipe[1]) {
+			return [pipe[0], pipe.slice(1).join(' ')];
+		}
+		const download = label.trim().match(/^(Download the)\s+(.+)$/i);
+		if (download?.[1] && download[2]) return [download[1], download[2]];
+		const match = label.trim().match(/^(.*? the)\s+(.+)$/i);
+		if (match?.[1] && match[2]) return [match[1], match[2]];
+		return [label, ''];
+	}
+
+	type ResolvedCta = {
+		key: string;
+		label: string;
+		lines: [string, string];
+		href: string;
+		iconPath: string;
+		btnPath: string;
+	};
+
+	const resolvedCtas = $derived.by((): ResolvedCta[] => {
+		const fromArray = (section.ctas ?? []).filter((c) => c.label);
+		const resolve = (
+			label: string,
+			href: string | undefined,
+			icon: string | undefined,
+			key: string
+		): ResolvedCta => {
+			const watch = isWatchCta(href, label);
+			const playbook = !watch && isPlaybookCta(href, label);
+			return {
+				key,
+				label: flatLabel(label),
+				lines: labelLines(label),
+				href: href || '#download-report',
+				iconPath:
+					icon ??
+					(watch ? CTA_ICON_PLAY : playbook ? CTA_ICON_CHECKLIST : CTA_ICON_DOWNLOAD),
+				btnPath: watch ? CTA_BTN_WATCH : CTA_BTN_DOWNLOAD
+			};
+		};
+		if (fromArray.length > 0) {
+			return fromArray.map((c, i) =>
+				resolve(c.label!, c.href, c.icon, c.id ?? c.label ?? `cta-${i}`)
+			);
+		}
+		if (section.cta_label) {
+			return [
+				resolve(
+					section.cta_label,
+					section.cta_href,
+					undefined,
+					'legacy-cta'
+				)
+			];
+		}
+		return [];
+	});
+
 	let length = $state(0);
 	let reduced = $state(false);
 	/** Section in view — drives fade + whether enter should run. */
@@ -82,6 +162,7 @@
 </script>
 
 <span id="download-report"></span>
+<span id="download-playbook"></span>
 <SectionShell
 	slug={section.slug}
 	{height}
@@ -141,20 +222,23 @@
 				{#if section.dek}
 					<p class="close__body"><RichText text={section.dek} /></p>
 				{/if}
-				{#if section.cta_label}
-					<a
-						class="close__cta"
-						href={section.cta_href || '#download-report'}
-						style:--cta-bg="url({assetUrl('/media/figma/nav/btn-download.svg')})"
-					>
-						<img
-							src={assetUrl('/media/figma/nav/icon-download.svg')}
-							width="24"
-							height="24"
-							alt=""
-						/>
-						<span>{section.cta_label}</span>
-					</a>
+				{#if resolvedCtas.length > 0}
+					<div class="close__ctas">
+						{#each resolvedCtas as cta (cta.key)}
+							<a
+								class="close__cta"
+								href={cta.href}
+								aria-label={cta.label}
+								style:--cta-bg="url({assetUrl(cta.btnPath)})"
+							>
+								<img src={assetUrl(cta.iconPath)} width="24" height="24" alt="" />
+								<span class="close__cta-label" aria-hidden="true">
+									<span>{cta.lines[0]}</span>
+									{#if cta.lines[1]}<span>{cta.lines[1]}</span>{/if}
+								</span>
+							</a>
+						{/each}
+					</div>
 				{/if}
 			</div>
 		</div>
@@ -302,19 +386,27 @@
 		text-wrap: pretty;
 	}
 
+	.close__ctas {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		align-items: center;
+		align-self: center;
+		gap: var(--space-3);
+		width: 100%;
+	}
+
 	.close__cta {
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		align-self: center;
-		gap: var(--space-3);
+		gap: var(--space-2);
 		box-sizing: border-box;
 		width: fit-content;
 		max-width: 100%;
-		min-width: min(20.25rem, 100%);
-		min-height: 3.1875rem;
-		margin-inline: auto;
-		padding: 0 1.2rem;
+		min-width: 9.5rem;
+		min-height: 3.5rem;
+		padding: 0.35rem 1rem;
 		border: none;
 		background-color: transparent;
 		background-image: var(--cta-bg);
@@ -322,14 +414,26 @@
 		background-size: 100% 100%;
 		background-repeat: no-repeat;
 		color: var(--color-cream);
-		font-size: 1rem;
+		font-size: clamp(0.8125rem, 0.75rem + 0.35vw, 0.9375rem);
 		font-weight: var(--fw-bold);
-		line-height: 1;
+		line-height: 1.15;
 		text-decoration: none;
-		white-space: nowrap;
+		text-align: left;
 		transition:
 			transform 0.15s ease,
 			filter 0.15s ease;
+	}
+
+	.close__cta-label {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.05em;
+		line-height: 1.15;
+	}
+
+	.close__cta-label > span {
+		white-space: nowrap;
 	}
 
 	.close__cta:hover {
