@@ -18,13 +18,15 @@ npm run preview
 
 The site is published from the `docs/` folder on `main` to:
 
-https://storycorps.github.io/storycorps-x-mic/
+https://sharedpurpose.storycorps.org/
 
 ```sh
 make github
 ```
 
-That builds with `BASE_PATH=/storycorps-x-mic`, copies `build/` → `docs/`, adds `.nojekyll`, commits, and pushes. In the repo settings, set Pages source to **Deploy from a branch** → `main` / `/docs`.
+That builds with an empty `BASE_PATH` (custom-domain root), copies `build/` → `docs/`, writes `docs/CNAME`, adds `.nojekyll`, commits, and pushes. In the repo settings, set Pages source to **Deploy from a branch** → `main` / `/docs`, and custom domain to `sharedpurpose.storycorps.org`.
+
+For the project URL (`https://storycorps.github.io/storycorps-x-mic/`) instead: `make github BASE_PATH=/storycorps-x-mic`.
 
 ## Copy
 
