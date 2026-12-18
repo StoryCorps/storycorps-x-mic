@@ -8,8 +8,8 @@
 
 	const isVideosRoute = $derived(page.route.id === '/videos');
 	const reportLabel = $derived(nav?.report_label ?? 'Download the|report');
-	const playbookLabel = $derived(
-		nav?.playbook_label ?? nav?.download_label ?? 'Download the|Practical Playbook'
+	const checklistLabel = $derived(
+		nav?.checklist_label ?? nav?.download_label ?? 'Download the|Storytelling Checklist'
 	);
 	const watchLabel = $derived(nav?.watch_label ?? 'Watch the|videos');
 	const homeLabel = $derived(nav?.home_label ?? 'Back to the|report');
@@ -24,8 +24,8 @@
 	}
 
 	const reportHref = $derived(hashHref(nav?.report_href, '#download-report'));
-	const playbookHref = $derived(
-		hashHref(nav?.playbook_href ?? nav?.download_href, '#download-playbook')
+	const checklistHref = $derived(
+		hashHref(nav?.checklist_href ?? nav?.download_href, '#download-checklist')
 	);
 
 	/** Full spoken/accessible label (strips `|` line breaks). */
@@ -47,12 +47,12 @@
 	}
 
 	const reportAria = $derived(flatLabel(reportLabel));
-	const playbookAria = $derived(flatLabel(playbookLabel));
+	const checklistAria = $derived(flatLabel(checklistLabel));
 	const watchAria = $derived(flatLabel(watchLabel));
 	const homeAria = $derived(flatLabel(homeLabel));
 
 	const reportLines = $derived(labelLines(reportLabel));
-	const playbookLines = $derived(labelLines(playbookLabel));
+	const checklistLines = $derived(labelLines(checklistLabel));
 	const watchLines = $derived(labelLines(watchLabel));
 	const homeLines = $derived(labelLines(homeLabel));
 
@@ -105,14 +105,14 @@
 				</a>
 				<a
 					class="nav__btn nav__btn--download"
-					href={playbookHref}
-					aria-label={playbookAria}
+					href={checklistHref}
+					aria-label={checklistAria}
 					style:--btn-bg="url({assetUrl(BTN_DOWNLOAD)})"
 				>
 					<img src={assetUrl(ICON_CHECKLIST)} width="24" height="24" alt="" />
 					<span class="nav__label" aria-hidden="true">
-						<span>{playbookLines[0]}</span>
-						{#if playbookLines[1]}<span>{playbookLines[1]}</span>{/if}
+						<span>{checklistLines[0]}</span>
+						{#if checklistLines[1]}<span>{checklistLines[1]}</span>{/if}
 					</span>
 				</a>
 				{#if isVideosRoute}

@@ -27,8 +27,8 @@
 		return h.includes('video') || (label ?? '').includes('Watch');
 	}
 
-	function isPlaybookCta(href?: string, label?: string): boolean {
-		return `${href ?? ''} ${label ?? ''}`.toLowerCase().includes('playbook');
+	function isChecklistCta(href?: string, label?: string): boolean {
+		return `${href ?? ''} ${label ?? ''}`.toLowerCase().includes('checklist');
 	}
 
 	function flatLabel(label: string): string {
@@ -66,7 +66,7 @@
 			key: string
 		): ResolvedCta => {
 			const watch = isWatchCta(href, label);
-			const playbook = !watch && isPlaybookCta(href, label);
+			const checklist = !watch && isChecklistCta(href, label);
 			const resolvedHref = resolveAppHref(href) || (watch ? appPath('/videos') : '#download-report');
 			return {
 				key,
@@ -75,7 +75,7 @@
 				href: resolvedHref,
 				iconPath:
 					icon ??
-					(watch ? CTA_ICON_PLAY : playbook ? CTA_ICON_CHECKLIST : CTA_ICON_DOWNLOAD),
+					(watch ? CTA_ICON_PLAY : checklist ? CTA_ICON_CHECKLIST : CTA_ICON_DOWNLOAD),
 				btnPath: watch ? CTA_BTN_WATCH : CTA_BTN_DOWNLOAD
 			};
 		};
@@ -163,7 +163,7 @@
 </script>
 
 <span id="download-report"></span>
-<span id="download-playbook"></span>
+<span id="download-checklist"></span>
 <SectionShell
 	slug={section.slug}
 	{height}

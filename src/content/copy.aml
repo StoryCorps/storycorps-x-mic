@@ -7,8 +7,8 @@ site_description: Explore what stories of service can teach us about encouraging
 
 nav.report_label: Download the|report
 nav.report_href: #download-report
-nav.playbook_label: Download the|Practical Playbook
-nav.playbook_href: #download-playbook
+nav.checklist_label: Download the|Storytelling Checklist
+nav.checklist_href: #download-checklist
 nav.watch_label: Watch the|videos
 nav.watch_href: /videos
 nav.home_label: Back to the|report
@@ -948,7 +948,7 @@ slug: close
 role: close
 headline: Help people see what’s possible and where to begin.
 body: Stories of service can strengthen confidence in contributing and comfort connecting across differences. Our findings point toward pairing those stories with relevant local opportunities and a clear next step.
-dek: Explore the report and Practical Playbook for findings on audience responses, storytelling choices, advertising performance, and calls to action that connect viewers with opportunities to participate. Watch the videos to explore the stories behind the research.
+dek: Explore the report and Storytelling Checklist for findings on audience responses, storytelling choices, advertising performance, and calls to action that connect viewers with opportunities to participate. Watch the videos to explore the stories behind the research.
 background: true
 
 
@@ -958,9 +958,9 @@ label: Download the|report
 href: #download-report
 
 
-id: download-playbook
-label: Download the|Practical Playbook
-href: #download-playbook
+id: download-checklist
+label: Download the|Storytelling Checklist
+href: #download-checklist
 
 
 id: watch-videos

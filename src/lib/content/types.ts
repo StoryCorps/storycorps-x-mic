@@ -98,12 +98,12 @@ export type SiteCopy = {
 	nav?: {
 		report_label?: string;
 		report_href?: string;
-		playbook_label?: string;
-		playbook_href?: string;
+		checklist_label?: string;
+		checklist_href?: string;
 		watch_label?: string;
 		watch_href?: string;
 		home_label?: string;
-		/** @deprecated Prefer report_label / playbook_label. */
+		/** @deprecated Prefer report_label / checklist_label. */
 		download_label?: string;
 		download_href?: string;
 	};
