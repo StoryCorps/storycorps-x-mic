@@ -41,10 +41,9 @@
 
 	.large__dek {
 		margin: 0 auto;
-		max-width: 40rem;
+		max-width: var(--column);
 		text-align: left;
 		text-wrap: pretty;
-		line-height: 1.55;
 	}
 
 	.large__quotes {

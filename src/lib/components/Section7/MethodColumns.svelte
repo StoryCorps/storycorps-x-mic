@@ -88,9 +88,12 @@
 		padding: 0;
 	}
 
+	/* Subgrid rows keep headers (and body tops) level across each row of cards. */
 	.method {
-		display: flex;
-		flex-direction: column;
+		display: grid;
+		grid-row: span 2;
+		grid-template-rows: subgrid;
+		row-gap: 0;
 		overflow: hidden;
 		border-radius: var(--radius-card);
 		background: var(--color-white);

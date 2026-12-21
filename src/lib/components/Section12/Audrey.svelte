@@ -100,7 +100,6 @@
 		max-width: 28rem;
 		text-align: left;
 		text-wrap: pretty;
-		line-height: 1.55;
 	}
 
 	/* Figma pebble mask via SVG clipPath (viewBox 348×351). */

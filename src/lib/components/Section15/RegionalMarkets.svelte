@@ -81,10 +81,9 @@
 
 	.markets__intro {
 		margin: 0 auto;
-		max-width: 38rem;
+		max-width: var(--column);
 		text-align: left;
 		text-wrap: pretty;
-		line-height: 1.55;
 		opacity: var(--in-intro);
 		transform: translate3d(0, calc((1 - var(--in-intro)) * 1.25rem), 0);
 		will-change: opacity, transform;

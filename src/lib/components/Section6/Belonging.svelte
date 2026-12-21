@@ -98,12 +98,12 @@
 
 	.belong__lead {
 		margin: 0;
+		/* Narrower than --column so the top-left flourish clears the first line. */
 		max-width: 40rem;
 		width: 100%;
 		font-weight: var(--fw-regular);
 		text-align: left;
 		text-wrap: pretty;
-		line-height: 1.55;
 		opacity: var(--in-lead);
 		transform: translate3d(0, calc((1 - var(--in-lead)) * 1.25rem), 0);
 		will-change: opacity, transform;

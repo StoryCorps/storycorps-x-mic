@@ -134,7 +134,7 @@
 	.typology__lead {
 		margin: 0;
 		font-size: var(--fs-lead);
-		line-height: var(--lh-snug);
+		line-height: var(--lh-lead);
 		text-wrap: pretty;
 	}
 

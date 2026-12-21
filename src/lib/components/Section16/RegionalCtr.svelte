@@ -73,7 +73,7 @@
 		flex-direction: column;
 		align-items: center;
 		gap: var(--space-7);
-		/* Same wide frame as Section 6 — chart spans full width, dek stays narrower. */
+		/* Same wide frame as Section 6 — chart spans full width, dek stays on the text column. */
 		width: min(100%, 52rem);
 		margin-inline: auto;
 		/* Extra bottom room so the corner quote + bottom flourish clear the chart. */
@@ -84,11 +84,10 @@
 
 	.ctr__dek {
 		margin: 0;
-		max-width: 40rem;
+		max-width: var(--column);
 		width: 100%;
 		text-align: left;
 		text-wrap: pretty;
-		line-height: 1.55;
 		opacity: var(--in-dek);
 		transform: translate3d(0, calc((1 - var(--in-dek)) * 1.25rem), 0);
 		will-change: opacity, transform;

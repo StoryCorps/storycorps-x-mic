@@ -134,7 +134,7 @@ b {
 
 .lead {
 	font-size: var(--fs-lead);
-	line-height: var(--lh-snug);
+	line-height: var(--lh-lead);
 	text-align: left;
 }
 

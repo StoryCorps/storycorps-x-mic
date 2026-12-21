@@ -73,7 +73,6 @@
 	.lead-in__body {
 		margin: 0;
 		font-weight: var(--fw-regular);
-		line-height: 1.55;
 		text-wrap: pretty;
 		opacity: var(--reveal-o, 0);
 		transform: translate3d(0, calc((1 - var(--reveal-o, 0)) * 1.5rem), 0);
