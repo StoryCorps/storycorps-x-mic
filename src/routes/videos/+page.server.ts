@@ -1,39 +1,15 @@
 import { loadCopy } from '../../lib/content/loadCopy.server.ts';
-import { isPlaceholder } from '../../lib/content/text.ts';
-import type { VideoItem } from '../../lib/content/types.ts';
+import { catalogVideos, withVideoCount } from '../../lib/content/videos.server.ts';
 import type { PageServerLoad } from './$types';
 
-export type PageVideo = VideoItem & {
-	id: string;
-	title: string;
-	src: string;
-};
+export type { PageVideo } from '../../lib/content/videos.server.ts';
 
 export const load: PageServerLoad = async () => {
 	const copy = await loadCopy();
-
-	const videos: PageVideo[] = (copy.videos ?? [])
-		.filter(
-			(v): v is VideoItem & { src: string; title: string } =>
-				Boolean(v.src) &&
-				!isPlaceholder(v.src) &&
-				Boolean(v.title?.trim()) &&
-				!isPlaceholder(v.title)
-		)
-		.map((v, i) => ({
-			...v,
-			id: v.id?.trim() || `video-${i}`,
-			title: v.title
-				.trim()
-				.replace(/\s*[·•]\s*(Animation|Documentary|Montage)\s*$/i, '')
-				.trim(),
-			src: v.src,
-			poster: v.poster || undefined
-		}));
+	const videos = catalogVideos(copy);
 
 	return {
-		copy,
-		videos,
-		videoCount: videos.length
+		copy: withVideoCount(copy, videos.length),
+		videos
 	};
 };

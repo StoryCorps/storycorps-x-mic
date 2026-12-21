@@ -1,13 +1,14 @@
 <script lang="ts">
-	import favicon from '#lib/assets/favicon.svg';
 	import '#lib/styles/global.css';
+	import { assetUrl } from '#lib/paths.ts';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
 </script>
 
 <svelte:head>
-	<link rel="icon" href={favicon} />
+	<link rel="icon" type="image/png" sizes="64x64" href={assetUrl('/favicon.png')} />
+	<link rel="apple-touch-icon" href={assetUrl('/favicon.png')} />
 	<link rel="preconnect" href="https://fonts.googleapis.com" />
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
 	<link

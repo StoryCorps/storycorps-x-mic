@@ -327,7 +327,7 @@ id: 1
 slug: hero
 role: hero
 headline: Can seeing someone else make a difference help us imagine doing the same?
-body: StoryCorps developed <strong>26 videos</strong> featuring Americans sharing stories of service and relationships formed across differences through volunteering and community involvement.
+body: StoryCorps developed <strong>{count} videos</strong> featuring Americans sharing stories of service and relationships formed across differences through volunteering and community involvement.
 dek: Together, StoryCorps and More in Common explored which stories could <strong>help Americans see volunteering as an accessible and meaningful way to connect with people whose backgrounds and beliefs differ from their own.</strong>
 
 

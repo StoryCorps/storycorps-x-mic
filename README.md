@@ -28,6 +28,8 @@ That builds with an empty `BASE_PATH` (custom-domain root), copies `build/` → 
 
 For the project URL (`https://storycorps.github.io/storycorps-x-mic/`) instead: `make github BASE_PATH=/storycorps-x-mic`.
 
+Canonical and social-share (Open Graph / Twitter) URLs are absolute and default to `https://sharedpurpose.storycorps.org` (`src/lib/site.ts`). If the site is served from another origin, set `VITE_SITE_URL` at build time, e.g. `VITE_SITE_URL=https://storycorps.github.io make github BASE_PATH=/storycorps-x-mic`. The share image is `static/media/og/share.jpg` (1200×630).
+
 ## Copy
 
 Site copy is authored in ArchieML and loaded at build time from `src/content/copy.aml`.

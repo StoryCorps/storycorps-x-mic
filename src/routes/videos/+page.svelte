@@ -7,6 +7,7 @@
 	import Footer from '#lib/components/shared/Footer.svelte';
 	import Nav from '#lib/components/shared/Nav.svelte';
 	import RichText from '#lib/components/shared/RichText.svelte';
+	import SeoMeta from '#lib/components/shared/SeoMeta.svelte';
 	import VideoModal from '#lib/components/shared/VideoModal.svelte';
 	import { EXPERIMENT_FRAMES, type ExperimentFrame } from '#lib/experimentFrames.ts';
 	import { EXPERIMENT_CARD_IDS, experimentCardObjectPosition } from '#lib/experimentMedia.ts';
@@ -34,12 +35,6 @@
 	);
 	const pageTitle = $derived(`Videos — ${siteTitle}`);
 	const videos = $derived(data.videos ?? []);
-	const count = $derived(data.videoCount ?? videos.length);
-	const ogImage = $derived(
-		new URL(assetUrl('/media/hero/hero-poster.jpg'), appPage.url.origin).href
-	);
-	const canonicalUrl = $derived(`${appPage.url.origin}${appPage.url.pathname}`);
-
 	type LengthFilter = 'short' | 'long';
 	type FormatFilter = 'animation' | 'documentary';
 	let lengthFilter = $state<LengthFilter>('short');
@@ -57,7 +52,7 @@
 
 	const copyPage = $derived(data.copy.videos_page ?? {});
 	const headline = $derived(copyPage.headline ?? 'Watch the stories');
-	const body1 = $derived((copyPage.body_1 ?? '').replaceAll('{count}', String(count)));
+	const body1 = $derived(copyPage.body_1 ?? '');
 	const body2 = $derived(copyPage.body_2 ?? '');
 
 	const objectPosition = experimentCardObjectPosition();
@@ -186,20 +181,7 @@
 	let footerFlourishSeen = $state(false);
 </script>
 
-<svelte:head>
-	<title>{pageTitle}</title>
-	<meta name="description" content={siteDescription} />
-	<link rel="canonical" href={canonicalUrl} />
-	<meta property="og:title" content={pageTitle} />
-	<meta property="og:description" content={siteDescription} />
-	<meta property="og:type" content="website" />
-	<meta property="og:url" content={canonicalUrl} />
-	<meta property="og:image" content={ogImage} />
-	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:title" content={pageTitle} />
-	<meta name="twitter:description" content={siteDescription} />
-	<meta name="twitter:image" content={ogImage} />
-</svelte:head>
+<SeoMeta title={pageTitle} description={siteDescription} />
 
 <Nav nav={data.copy.nav} />
 

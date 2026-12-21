@@ -7,13 +7,13 @@
 	import SectionDebug from '#lib/components/shared/SectionDebug.svelte';
 	import ExperimentChartBridge from '#lib/components/shared/ExperimentChartBridge.svelte';
 	import SquiggleDivider from '#lib/components/shared/SquiggleDivider.svelte';
+	import SeoMeta from '#lib/components/shared/SeoMeta.svelte';
 	import SurveyHeader from '#lib/components/shared/SurveyHeader.svelte';
 	import Hero from '#lib/components/Section1/Hero.svelte';
 	import ExperimentSetup from '#lib/components/Section8/ExperimentSetup.svelte';
 	import PositiveDifference from '#lib/components/Section9/PositiveDifference.svelte';
 	import { slideFor } from '#lib/components/slides.ts';
 	import { resolveSectionLayout } from '#lib/content/layoutTypes.ts';
-	import { page as appPage } from '$app/state';
 	import { assetUrl } from '#lib/paths.ts';
 	import type { PageProps } from './$types';
 
@@ -35,9 +35,6 @@
 		webm: assetUrl(hero?.srcWebm || '/media/hero/hero-loop.webm'),
 		poster: assetUrl(hero?.poster || '/media/hero/hero-poster.jpg')
 	});
-	const ogImage = $derived(new URL(heroMedia.poster, appPage.url.origin).href);
-	const canonicalUrl = $derived(appPage.url.href);
-
 	/** "Quantitative Survey" banner reuses the methods column title. */
 	const surveyTitle = $derived(
 		sections.find((s) => s.slug === 'methods')?.columns?.[0]?.title ?? 'Quantitative Survey'
@@ -73,20 +70,7 @@
 	});
 </script>
 
-<svelte:head>
-	<title>{title}</title>
-	<meta name="description" content={description} />
-	<link rel="canonical" href={canonicalUrl} />
-	<meta property="og:title" content={title} />
-	<meta property="og:description" content={description} />
-	<meta property="og:type" content="website" />
-	<meta property="og:url" content={canonicalUrl} />
-	<meta property="og:image" content={ogImage} />
-	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:title" content={title} />
-	<meta name="twitter:description" content={description} />
-	<meta name="twitter:image" content={ogImage} />
-</svelte:head>
+<SeoMeta {title} {description} />
 
 <Nav nav={copy.nav} />
 <FixedSource />
