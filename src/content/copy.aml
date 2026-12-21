@@ -1,8 +1,12 @@
 # StoryCorps × More in Common — companion microsite copy
 
 
+
+
 site_title: Shared Purpose: Inspiring Service and Connection Through Storytelling
-site_description: Explore what stories of service can teach us about encouraging Americans to volunteer and connect across differences, with practical tips for creating and sharing content.
+site_description: Explore what stories of service can teach us about encouraging Americans to volunteer and connect across differences
+
+
 
 
 nav.report_label: Download the|report
@@ -14,13 +18,18 @@ nav.watch_href: /videos
 nav.home_label: Back to the|home page
 
 
+
+
 videos_page.headline: Watch the stories
 videos_page.body_1: StoryCorps developed <strong>{count} videos</strong> to share stories of Americans helping one another and building relationships across differences through volunteering and community involvement. From delivering meals to supporting neighbors after a disaster, the stories capture <strong>everyday acts of service</strong> and the <strong>unexpected connections</strong> that can grow from them.
 videos_page.body_2: Together, StoryCorps and More in Common explored how these stories resonate with Americans and whether they help viewers imagine contributing in their own communities. <strong>Browse the collection below</strong> to meet the people behind the research, explore different storytelling approaches, and watch the stories that informed this report.
 
 
+
+
 # Videos page catalog — every file in static/media/videos/.
 # `variant` is short|long (clips = short). `format` is animation|documentary. Page filters both.
+
 
 [.videos]
 id: aguilar-animation-long
@@ -31,6 +40,7 @@ format: animation
 src: /media/videos/Aguilar_Animation_Long_Final_7.29.26.mp4
 poster: /media/videos/posters/aguilar-animation-long.jpg
 
+
 id: aguilar-animation-short
 title: Aguilar
 cluster: aguilar
@@ -38,6 +48,7 @@ variant: short
 format: animation
 src: /media/videos/Aguilar_Animation_Short_Final_7.29.26.mp4
 poster: /media/videos/posters/aguilar-animation-short.jpg
+
 
 id: aguilar-documentary-long
 title: Aguilar
@@ -47,6 +58,7 @@ format: documentary
 src: /media/videos/Aguilar_Documentary_Long_Final_7.29.26.mp4
 poster: /media/videos/posters/aguilar-documentary-long.jpg
 
+
 id: aguilar-documentary-short
 title: Aguilar
 cluster: aguilar
@@ -54,6 +66,7 @@ variant: short
 format: documentary
 src: /media/videos/Aguilar_Documentary_Short_Final_7.29.26.mp4
 poster: /media/videos/posters/aguilar-documentary-short.jpg
+
 
 id: corron-noponen-documentary-short
 title: Corron & Noponen
@@ -63,6 +76,7 @@ format: documentary
 src: /media/videos/Corron_Noponen_Documentary_Clip_7.29.26.mp4
 poster: /media/videos/posters/corron-noponen-documentary-short.jpg
 
+
 id: drew-documentary-long
 title: Drew
 cluster: drew
@@ -70,6 +84,7 @@ variant: long
 format: documentary
 src: /media/videos/Drew_Documentary_Long_Final_7.29.26.mp4
 poster: /media/videos/posters/drew-documentary-long.jpg
+
 
 id: drew-documentary-short
 title: Drew
@@ -79,6 +94,7 @@ format: documentary
 src: /media/videos/Drew_Documentary_Short_Final_7.29.26.mp4
 poster: /media/videos/posters/drew-documentary-short.jpg
 
+
 id: encinas-animation-long
 title: Encinas
 cluster: encinas
@@ -86,6 +102,7 @@ variant: long
 format: animation
 src: /media/videos/Encinas_Animation_Long_Final_7.29.16.mp4
 poster: /media/videos/posters/encinas-animation-long.jpg
+
 
 id: encinas-animation-short
 title: Encinas
@@ -95,6 +112,7 @@ format: animation
 src: /media/videos/Encinas_Animation_Short_Final_7.29.26.mp4
 poster: /media/videos/posters/encinas-animation-short.jpg
 
+
 id: encinas-documentary-long
 title: Encinas
 cluster: encinas
@@ -102,6 +120,7 @@ variant: long
 format: documentary
 src: /media/videos/Encinas_Documentary_Long_Final_7.29.26.mp4
 poster: /media/videos/posters/encinas-documentary-long.jpg
+
 
 id: encinas-documentary-short
 title: Encinas
@@ -111,6 +130,7 @@ format: documentary
 src: /media/videos/Encinas_Documentary_Short_Final_7.29.26.mp4
 poster: /media/videos/posters/encinas-documentary-short.jpg
 
+
 id: friendship-house-montage-long
 title: Friendship House
 cluster: friendship-house
@@ -118,6 +138,7 @@ variant: long
 format: documentary
 src: /media/videos/Friendship_House_Montage_Documentary_Final_7.26.29.mp4
 poster: /media/videos/posters/friendship-house-montage-long.jpg
+
 
 id: griffin-documentary-short
 title: Griffin
@@ -127,6 +148,7 @@ format: documentary
 src: /media/videos/Griffin_Documentary_Short_Final_7.29.2026.mp4
 poster: /media/videos/posters/griffin-documentary-short.jpg
 
+
 id: hunte-hagbloom-animation-short
 title: Hunte & Hagbloom
 cluster: hunte-hagbloom
@@ -134,6 +156,7 @@ variant: short
 format: animation
 src: /media/videos/Hunte_Hagbloom_Short_Animation_Final_7.29.26.mp4
 poster: /media/videos/posters/hunte-hagbloom-animation-short.jpg
+
 
 id: hunte-animation-long
 title: Hunte
@@ -143,6 +166,7 @@ format: animation
 src: /media/videos/Hunte_Animation_Long_Final_7.29.26.mp4
 poster: /media/videos/posters/hunte-animation-long.jpg
 
+
 id: hunte-documentary-long
 title: Hunte
 cluster: hunte
@@ -150,6 +174,7 @@ variant: long
 format: documentary
 src: /media/videos/Hunte_Documentary_Long_Final_7.29.26.mp4
 poster: /media/videos/posters/hunte-documentary-long.jpg
+
 
 id: hunte-documentary-short
 title: Hunte
@@ -159,6 +184,7 @@ format: documentary
 src: /media/videos/Hunte_Documentary_Short_Final_7.29.26.mp4
 poster: /media/videos/posters/hunte-documentary-short.jpg
 
+
 id: jelks-drew-animation-long
 title: Jelks & Drew
 cluster: jelks-drew
@@ -166,6 +192,7 @@ variant: long
 format: animation
 src: /media/videos/Jelks_Drew_Animation_Long_Final_7.29.26.mp4
 poster: /media/videos/posters/jelks-drew-animation-long.jpg
+
 
 id: jelks-drew-animation-short
 title: Jelks & Drew
@@ -175,6 +202,7 @@ format: animation
 src: /media/videos/Jelks_Drew_Animation_Short_Final_7.29.26.mp4
 poster: /media/videos/posters/jelks-drew-animation-short.jpg
 
+
 id: jelks-drew-documentary-long
 title: Jelks & Drew
 cluster: jelks-drew
@@ -182,6 +210,7 @@ variant: long
 format: documentary
 src: /media/videos/Jelks_Drew_Documentary_Long_Final_7.29.26.mp4
 poster: /media/videos/posters/jelks-drew-documentary-long.jpg
+
 
 id: jelks-drew-documentary-short
 title: Jelks & Drew
@@ -191,6 +220,7 @@ format: documentary
 src: /media/videos/Jelks_Drew_Documentary_Short_Final_7.29.26.mp4
 poster: /media/videos/posters/jelks-drew-documentary-short.jpg
 
+
 id: lay-drew-documentary-long
 title: Lay & Drew
 cluster: lay-drew
@@ -198,6 +228,7 @@ variant: long
 format: documentary
 src: /media/videos/Lay_Drew_Documentary_Long_Final_7.29.26.mp4
 poster: /media/videos/posters/lay-drew-documentary-long.jpg
+
 
 id: lay-drew-documentary-short
 title: Lay & Drew
@@ -207,6 +238,7 @@ format: documentary
 src: /media/videos/Lay_Drew_Documentary_Short_Final_7.29.26.mp4
 poster: /media/videos/posters/lay-drew-documentary-short.jpg
 
+
 id: lynn-lashay-animation-long
 title: Lynn & Lashay
 cluster: lynn-lashay
@@ -214,6 +246,7 @@ variant: long
 format: animation
 src: /media/videos/Lynn_Lashay_Animation_Long_Final_7.29.26.mp4
 poster: /media/videos/posters/lynn-lashay-animation-long.jpg
+
 
 id: lynn-lashay-animation-short
 title: Lynn & Lashay
@@ -223,6 +256,7 @@ format: animation
 src: /media/videos/Lynn_Lashay_Animation_Short_Final_7.29.26.mp4
 poster: /media/videos/posters/lynn-lashay-animation-short.jpg
 
+
 id: sabbath-robertson-documentary-long
 title: Sabbath & Robertson
 cluster: sabbath-robertson
@@ -230,6 +264,7 @@ variant: long
 format: documentary
 src: /media/videos/Sabbath_Robertson_Documentary_Long_Final_7.29.26.mp4
 poster: /media/videos/posters/sabbath-robertson-documentary-long.jpg
+
 
 id: sabbath-robertson-documentary-short
 title: Sabbath & Robertson
@@ -239,6 +274,7 @@ format: documentary
 src: /media/videos/Sabbath_Robertson_Documentary_Short_Final_7.29.26.mp4
 poster: /media/videos/posters/sabbath-robertson-documentary-short.jpg
 
+
 id: sabbath-titlow-documentary-long
 title: Sabbath & Titlow
 cluster: sabbath-titlow
@@ -246,6 +282,7 @@ variant: long
 format: documentary
 src: /media/videos/Sabbath_Titlow_Documentary_Long_Final_7.29.26.mp4
 poster: /media/videos/posters/sabbath-titlow-documentary-long.jpg
+
 
 id: sabbath-titlow-documentary-short
 title: Sabbath & Titlow
@@ -255,6 +292,7 @@ format: documentary
 src: /media/videos/Sabbath_Titlow_Documentary_Short_Final_7.29.26.mp4
 poster: /media/videos/posters/sabbath-titlow-documentary-short.jpg
 
+
 id: sharp-animation-long
 title: Sharp
 cluster: sharp
@@ -262,6 +300,7 @@ variant: long
 format: animation
 src: /media/videos/Sharp_Animation_Long_Final_7.29.26.mp4
 poster: /media/videos/posters/sharp-animation-long.jpg
+
 
 id: sharp-animation-short
 title: Sharp
@@ -271,6 +310,7 @@ format: animation
 src: /media/videos/Sharp_Animation_Short_Final_7.29.26.mp4
 poster: /media/videos/posters/sharp-animation-short.jpg
 
+
 id: sharp-documentary-long
 title: Sharp
 cluster: sharp
@@ -278,6 +318,7 @@ variant: long
 format: documentary
 src: /media/videos/Sharp_Documentary_Long_Final_7.29.26.mp4
 poster: /media/videos/posters/sharp-documentary-long.jpg
+
 
 id: sharp-documentary-short
 title: Sharp
@@ -287,6 +328,7 @@ format: documentary
 src: /media/videos/Sharp_Documentary_Short_Final_7.29.26.mp4
 poster: /media/videos/posters/sharp-documentary-short.jpg
 
+
 id: walls-animation-short
 title: Walls
 cluster: walls
@@ -294,6 +336,7 @@ variant: short
 format: animation
 src: /media/videos/Walls_Animation_Clip_Final_7.29.26.mp4
 poster: /media/videos/posters/walls-animation-short.jpg
+
 
 id: walls-animation-long
 title: Walls
@@ -303,6 +346,7 @@ format: animation
 src: /media/videos/Walls_Animation_Long_Final_7.29.26.mp4
 poster: /media/videos/posters/walls-animation-long.jpg
 
+
 id: walls-documentary-long
 title: Walls
 cluster: walls
@@ -310,6 +354,7 @@ variant: long
 format: documentary
 src: /media/videos/Walls_Documentary_Long_Final_7.29.26.mp4
 poster: /media/videos/posters/walls-documentary-long.jpg
+
 
 id: walls-documentary-short
 title: Walls
@@ -319,7 +364,10 @@ format: documentary
 src: /media/videos/Walls__Documentary_Clip_7.29.26.mp4
 poster: /media/videos/posters/walls-documentary-short.jpg
 
+
 []
+
+
 
 
 [.sections]
@@ -331,10 +379,14 @@ body: StoryCorps developed <strong>{count} videos</strong> featuring Americans s
 dek: Together, StoryCorps and More in Common explored which stories could <strong>help Americans see volunteering as an accessible and meaningful way to connect with people whose backgrounds and beliefs differ from their own.</strong>
 
 
+
+
 id: 2
 slug: stories-contributing
 role: text
 body: <strong>Stories can help people see themselves contributing.</strong> But the stories that move people most emotionally are not always the ones that make participation feel most possible, or attract attention online.
+
+
 
 
 id: 3
@@ -346,11 +398,15 @@ body: But interest in connection does not always translate into opportunities to
 source: More in Common, The Connection Opportunity, March 2025.
 
 
+
+
 id: 4
 slug: what-we-learned
 role: columns
 headline: What we learned
 body: We tested how stories of service resonate with Americans and perform online. Lessons emerged for creating stories that help people imagine getting involved and find a way to begin.
+
+
 
 
 [.columns]
@@ -359,14 +415,20 @@ title: Help viewers see themselves taking part.
 body: The most moving story was not always the strongest at making community involvement feel possible. Show everyday contributions that viewers can imagine making themselves.
 
 
+
+
 id: learned-context
 title: Give the story context and a strong opening.
 body: Viewers wanted enough context to understand the people and their relationship. But in YouTube ad testing, shorter cuts doubled the viewing rate of longer cuts. Adapt the edit to where people will encounter it.
 
 
+
+
 id: learned-local
 title: Make the connection local.
 body: Viewers wanted to know about opportunities in their own communities, and regional campaigns generated higher click-through rates. Connect stories to places and opportunities that feel relevant to your audience.
+
+
 
 
 id: learned-next-step
@@ -375,10 +437,14 @@ body: Inspiration often came with a question: “How would I get started?” Pai
 []
 
 
+
+
 id: 5
 slug: typology
 role: typology
 body: More in Common’s <em>Connection Opportunity</em> report identified <strong>six approaches to connecting across differences</strong>, based on Americans’ interest, how often they interact, and the barriers they experience. Select a card to explore each approach.
+
+
 
 
 [.cards]
@@ -389,11 +455,15 @@ icon: /media/typology/Dismissive.svg
 summary: Connect infrequently and have little interest in doing more. They tend to feel less belonging in their communities and less confidence interacting with people who are different from them.
 
 
+
+
 id: reluctant
 label: Reluctant
 color: #427A9E
 icon: /media/typology/Reluctant.svg
 summary: Connect somewhat often but have little interest in doing more. They tend to feel less community belonging, experience anxiety about interacting across differences, and lack energy for more connection.
+
+
 
 
 id: uncertain
@@ -403,6 +473,8 @@ icon: /media/typology/Uncertain.svg
 summary: Have moderate interest in connecting and feel somewhat confident doing so. Their sense of community belonging and curiosity about others are more limited. A lack of opportunity is their main barrier.
 
 
+
+
 id: open
 label: Open
 color: #508B7E
@@ -410,11 +482,15 @@ icon: /media/typology/Open.svg
 summary: Already connect often and are interested in doing more. They feel some community belonging and responsibility to connect, alongside curiosity and confidence interacting across differences.
 
 
+
+
 id: obstructed
 label: Obstructed
 color: #9E3678
 icon: /media/typology/Obstructed.svg
 summary: Are very interested in connecting and feel confident interacting across differences. They feel connected to their communities, but lack opportunities to meet people from different backgrounds.
+
+
 
 
 id: eager
@@ -425,7 +501,11 @@ summary: Connect very often and are extremely interested in doing more. They fee
 []
 
 
+
+
 source: More in Common, The Connection Opportunity, March 2025.
+
+
 
 
 id: 6
@@ -436,12 +516,16 @@ body: We wanted to reach Americans who are open to connecting across differences
 background: true
 
 
+
+
 [.quotes]
 id: uncertain-candice
 text: I would volunteer, but I guess fear kind of holds me back on meeting new people while volunteering.
 attribution: Candice, 29, Alabama · Uncertain
 side: left
 featured: false
+
+
 
 
 id: uncertain-ashley
@@ -451,11 +535,15 @@ side: left
 featured: false
 
 
+
+
 id: uncertain-jennifer
 text: I find it harder to volunteer because I have a disability, a mobility issue. So it took me a lot longer to search and find ways that I could help from home.
 attribution: Jennifer, 55, New Jersey · Uncertain
 side: left
 featured: false
+
+
 
 
 id: obstructed-jesse
@@ -465,11 +553,15 @@ side: right
 featured: false
 
 
+
+
 id: obstructed-chris
 text: Some people might have barriers like they don't have transportation or even the money for public transportation or ways to get to volunteer organizations…
 attribution: Chris, 47, Texas · Obstructed
 side: right
 featured: false
+
+
 
 
 id: obstructed-nicole
@@ -480,7 +572,11 @@ featured: false
 []
 
 
+
+
 source: More in Common, The Connection Opportunity, March 2025; More in Common/StoryCorps focus groups; May 2026.
+
+
 
 
 id: 7
@@ -494,11 +590,15 @@ stat_label_secondary: Cite a lack of opportunity as a barrier to connecting acro
 source: More in Common, The Connection Opportunity, March 2025.
 
 
+
+
 id: 8
 slug: belonging
 role: chart
 body: Feeling part of a community is associated with greater interest <strong>in connecting across differences.</strong>
 chart_title: Interest in connecting across lines of difference
+
+
 
 
 [.bars]
@@ -510,6 +610,8 @@ tone: olive
 highlight: true
 
 
+
+
 id: belong-low
 label: Low belonging
 value: 30
@@ -517,7 +619,10 @@ unit: %
 tone: charcoal
 []
 
+
 source: More in Common, The Connection Opportunity, March 2025.
+
+
 
 
 id: 9
@@ -527,10 +632,14 @@ headline: Could stories of service make connecting and contributing feel more po
 body: StoryCorps and More in Common combined four research approaches to understand what the videos changed, how Americans responded, and how the content performed online, with particular attention to Americans in the <mark class="mark mark--uncertain">Uncertain</mark> and <mark class="mark mark--obstructed">Obstructed</mark> segments.
 
 
+
+
 [.columns]
 id: method-survey
 title: Quantitative Survey
 body: From May 29–June 3, 2026, 3,253 U.S. adults were randomly assigned to watch one of three StoryCorps videos or a control video, allowing us to compare their responses.
+
+
 
 
 id: method-focus
@@ -538,9 +647,13 @@ title: Focus groups
 body: Across nine online sessions, Americans in the <strong class="type-name type-name--uncertain">Uncertain</strong> and <strong class="type-name type-name--obstructed">Obstructed</strong> segments watched a range of StoryCorps videos and discussed their reactions, barriers to involvement, and what made participation feel possible.
 
 
+
+
 id: method-ads
 title: Advertising tests
 body: We tested 14 stories on Meta and YouTube through national campaigns and campaigns in three regional markets, measuring viewing and clicks to linked organizations.
+
+
 
 
 id: method-panel
@@ -549,10 +662,14 @@ body: About 200 Americans per activity watched and compared different versions o
 []
 
 
+
+
 id: 10
 slug: experiment-setup
 role: experiment_cards
 body: Americans in the survey were randomly assigned to watch <strong>one of three StoryCorps stories</strong> or a <strong>control video.</strong>
+
+
 
 
 [.cards]
@@ -562,10 +679,14 @@ video_src: /media/videos/Walls_Documentary_Long_Final_7.29.26.mp4
 media: /media/section-8/walls.png
 
 
+
+
 id: griffin
 label: Griffin
 video_src: /media/videos/Griffin_Documentary_Short_Final_7.29.2026.mp4
 media: /media/section-8/griffin.png
+
+
 
 
 id: jelks-drew
@@ -574,10 +695,14 @@ video_src: /media/videos/Jelks_Drew_Documentary_Long_Final_7.29.26.mp4
 media: /media/section-8/jelks-drew.png
 
 
+
+
 id: control
 label: Control
 media: /media/section-8/control.png
 []
+
+
 
 
 id: 11
@@ -588,6 +713,8 @@ chart_title: “I can make a positive difference in my community.”
 chart_label: Showing agreement with the statement <strong>“I can make a positive difference in my community”</strong> (5–7 on a seven-point scale)
 
 
+
+
 [.bars]
 id: griffin
 label: Griffin
@@ -596,10 +723,14 @@ tone: oxblood
 highlight: true
 
 
+
+
 id: jelks-drew
 label: Jelks & Drew
 value: 63
 tone: olive
+
+
 
 
 id: walls
@@ -608,11 +739,15 @@ value: 60
 tone: charcoal
 
 
+
+
 id: control
 label: Control
 value: 55
 tone: control
 []
+
+
 
 
 [.quotes]
@@ -623,11 +758,15 @@ side: right
 featured: false
 
 
+
+
 id: pos-ronald
 text: They inspire me. Now I want to do more and volunteer.
 attribution: Ronald, 60, New Hampshire · Obstructed
 side: right
 featured: false
+
+
 
 
 id: pos-chris
@@ -638,7 +777,11 @@ featured: false
 []
 
 
+
+
 source: Survey question: “For the following statements, please indicate how much you agree or disagree.” Statement shown: “I can make a positive difference in my community.” Agreement = 5–7 on a seven-point scale. More in Common/StoryCorps randomized experiment, n=3,253 U.S. adults, May 29–June 3, 2026. Quotes from focus groups.
+
+
 
 
 id: 12
@@ -649,6 +792,8 @@ chart_title: “Community involvement feels accessible to someone like me.”
 chart_label: Showing agreement with the statement <strong>“Community involvement feels accessible to someone like me.”</strong> (5–7 on a seven-point scale)
 
 
+
+
 [.bars]
 id: griffin
 label: Griffin
@@ -657,10 +802,14 @@ tone: oxblood
 highlight: true
 
 
+
+
 id: walls
 label: Walls
 value: 58
 tone: charcoal
+
+
 
 
 id: jelks-drew
@@ -669,11 +818,15 @@ value: 58
 tone: olive
 
 
+
+
 id: control
 label: Control
 value: 54
 tone: control
 []
+
+
 
 
 [.quotes]
@@ -684,11 +837,15 @@ side: right
 featured: false
 
 
+
+
 id: access-phillip
 text: I could volunteer, pass out meals, like Meals on Wheels stuff.
 attribution: Phillip, 55, Kentucky · Uncertain
 side: left
 featured: false
+
+
 
 
 id: access-amber
@@ -699,7 +856,11 @@ featured: false
 []
 
 
+
+
 source: Survey question: “For the following statements, please indicate how much you agree or disagree.” Statement shown: “Community involvement feels accessible to someone like me.” Agreement = 5–7 on a seven-point scale. More in Common/StoryCorps randomized experiment, n=3,253 U.S. adults, May 29–June 3, 2026. Quotes from focus groups.
+
+
 
 
 id: 13
@@ -710,11 +871,15 @@ chart_title: Comfort volunteering across differences
 chart_label: Percentage selecting <strong>“Very comfortable.”</strong>
 
 
+
+
 [.bars]
 id: jelks-drew
 label: Jelks & Drew
 value: 29
 tone: olive
+
+
 
 
 id: walls
@@ -723,10 +888,14 @@ value: 29
 tone: charcoal
 
 
+
+
 id: griffin
 label: Griffin
 value: 26
 tone: oxblood
+
+
 
 
 id: control
@@ -734,6 +903,8 @@ label: Control
 value: 22
 tone: control
 []
+
+
 
 
 [.quotes]
@@ -745,7 +916,11 @@ featured: false
 []
 
 
+
+
 source: Survey question: How comfortable would you feel volunteering alongside someone whose views or background are very different from your own? Showing “Very comfortable.” More in Common/StoryCorps randomized experiment, n=3,253 U.S. adults, May 29–June 3, 2026. Quotes from focus groups.
+
+
 
 
 id: 14
@@ -753,6 +928,8 @@ slug: audrey
 role: quote_feature
 headline: We heard how the stories helped some Americans see that contributing to their community <strong>could begin with something small and familiar.</strong>
 background: true
+
+
 
 
 [.quotes]
@@ -763,11 +940,15 @@ side: center
 featured: true
 
 
+
+
 id: audrey-support-1
 text: I mean, you could just be an older lady down the street on the block and teach some neighborhood kids how to bake cookies or something simple.
 attribution: Melanie, 47, Arizona · Uncertain
 side: left
 featured: false
+
+
 
 
 id: audrey-support-2
@@ -778,13 +959,19 @@ featured: false
 []
 
 
+
+
 source: More in Common/StoryCorps focus groups.
+
+
 
 
 id: 15
 slug: large-quotes
 role: quote_feature
 headline: Americans in our focus groups described wanting a break from division on their feeds and <strong>appreciating stories that showed people helping one another.</strong>
+
+
 
 
 [.quotes]
@@ -795,6 +982,8 @@ side: left
 featured: true
 
 
+
+
 id: large-quote-2
 text: I love stories like that where it highlights the good that people can put out into the world.
 attribution: Chris, 47, Texas · Obstructed
@@ -803,7 +992,11 @@ featured: true
 []
 
 
+
+
 source: More in Common/StoryCorps focus groups.
+
+
 
 
 id: 16
@@ -814,12 +1007,16 @@ body: We brought the stories <strong>into real feeds</strong>, pairing them with
 background: true
 
 
+
+
 [.quotes]
 id: next-amber
 text: I'm just curious about, okay, I saw this video is really touching, so now what can I personally do about it?
 attribution: Amber, 46, California · Obstructed
 side: right
 featured: false
+
+
 
 
 id: next-kyle
@@ -830,13 +1027,19 @@ featured: false
 []
 
 
+
+
 source: More in Common/StoryCorps focus groups and advertising campaign.
+
+
 
 
 id: 17
 slug: regional-markets
 role: regional
 body: We tested <strong>14 stories on Meta and YouTube</strong>, running campaigns nationally and in three regional markets to learn what held attention and encouraged Americans to click through.
+
+
 
 
 [.markets]
@@ -849,6 +1052,8 @@ cta_label: [Placeholder: volunteer opportunity CTA]
 cta_href: #
 
 
+
+
 id: fl
 label: Florida — Tampa
 silhouette: /media/section-15/florida.svg
@@ -856,6 +1061,8 @@ video_src: /media/videos/Griffin_Documentary_Short_Final_7.29.2026.mp4
 story: [Placeholder: campaign story example — Tampa]
 cta_label: [Placeholder: volunteer opportunity CTA]
 cta_href: #
+
+
 
 
 id: ar
@@ -868,7 +1075,11 @@ cta_href: #
 []
 
 
+
+
 source: Charts+Darts, More in Common/StoryCorps Playbook Media Insights, October 2026.
+
+
 
 
 id: 18
@@ -876,6 +1087,8 @@ slug: regional-ctr
 role: chart
 body: In the campaign analysis’s adjusted comparison, regional campaigns recorded a <strong>0.17% YouTube click-through rate</strong>, compared with <strong>0.12% nationally</strong>. That is approximately <strong>40% higher.</strong>
 chart_title: Regional campaigns generated higher click-through
+
+
 
 
 [.bars]
@@ -887,12 +1100,16 @@ tone: olive
 highlight: true
 
 
+
+
 id: ctr-national
 label: National
 value: 0.12
 unit: %
 tone: sage
 []
+
+
 
 
 [.quotes]
@@ -903,6 +1120,8 @@ side: right
 featured: false
 
 
+
+
 id: ctr-harsha
 text: I mean, if the content is local to me in the area where I stay and there's an opportunity for me to participate, volunteer, give back, then I would most certainly be keen to click on it, explore more and figure out how I can do my bit.
 attribution: Harsha, 53, Oregon · Uncertain
@@ -911,7 +1130,11 @@ featured: false
 []
 
 
+
+
 source: Charts+Darts, More in Common/StoryCorps Playbook Media Insights, October 2026. Quotes from focus groups.
+
+
 
 
 id: 19
@@ -921,10 +1144,14 @@ headline: Putting the findings into practice
 body: There is no single formula for a successful story. But our research points to practical ways to help stories of service connect with viewers and make getting involved feel more achievable.
 
 
+
+
 [.columns]
 id: practice-contribution
 title: Show an achievable contribution.
 body: Help viewers imagine a role for themselves, including small, everyday ways to help.
+
+
 
 
 id: practice-relationship
@@ -932,15 +1159,21 @@ title: Make the relationship easy to follow.
 body: Establish who the people are, what brought them together, and why their connection matters.
 
 
+
+
 id: practice-moments
 title: Keep the memorable human moments.
 body: Specific details and visible community impact give people something to connect with and remember.
+
+
 
 
 id: practice-next-step
 title: Offer a clear next step close to home.
 body: Connect the story to a relevant opportunity and make it easy to find out how to participate.
 []
+
+
 
 
 id: 20
@@ -952,10 +1185,14 @@ dek: Explore the report and Storytelling Checklist for findings on audience resp
 background: true
 
 
+
+
 [.ctas]
 id: download-report
 label: Download the|report
 href: #download-report
+
+
 
 
 id: download-checklist
@@ -963,7 +1200,83 @@ label: Download the|Storytelling Checklist
 href: #download-checklist
 
 
+
+
 id: watch-videos
 label: Watch the|videos
 href: /videos
 []
+
+
+
+
+
+
+The major pieces of feedback: 
+1. We want a bit more text immediately before the 66% section that says: Stories can help people see themselves contributing. But the stories that move people most emotionally are not always the ones that make participation feel most possible, or attract attention online. 
+
+
+2. After the 66% section, add one “What we learned” section with four short columns (with colors matching the overall style). Have the columns appear as visitors scroll, all within the same section.
+
+
+   1. What we learned 
+We tested how stories of service resonate with Americans and perform online. Lessons emerged for creating stories that help people imagine getting involved and find a way to begin.
+Four columns: 
+      1. Help viewers see themselves taking part. The most moving story was not always the strongest at making community involvement feel possible. Show everyday contributions that viewers can imagine making themselves.
+      2. Give the story context and a strong opening. Viewers wanted enough context to understand the people and their relationship. But in YouTube ad testing, shorter cuts doubled the viewing rate of longer cuts. Adapt the edit to where people will encounter it.
+      3. Make the connection local. Viewers wanted to know about opportunities in their own communities, and regional campaigns generated higher click-through rates. Connect stories to places and opportunities that feel relevant to your audience.
+      4. Make the next step clear. Inspiration often came with a question: “How would I get started?” Pair the story with a specific invitation and a direct link to get involved.
+
+
+3. Keep the six Connection Opportunity cards. Revise the audience section and remove the animation that moves the Uncertain and Obstructed cards down.
+   1. Replace the current heading: Our focus: the Uncertain and the Obstructed
+With: Our focus: helping more Americans see a way to get involved
+   * Replace the current paragraph: These groups offer an opportunity to encourage more Americans to seek out volunteering as a way to build meaningful connections across differences by making it feel more relevant and accessible in their own lives.
+With: We wanted to reach Americans who are open to connecting across differences but need help seeing where or how to begin. Groups such as the Uncertain and the Obstructed offer an opportunity to explore whether stories make volunteering feel more relevant and accessible.
+
+
+      4. After the regional-versus-national finding, expand the existing closing section into practical recommendations.
+
+         1. Add a page similar to the “What we learned” slide above ”Help people see what’s possible—and where to begin.” (so four columns in a similar setup) Have the title be “Putting the findings into practice”
+
+         2. Text: There is no single formula for a successful story. But our research points to practical ways to help stories of service connect with viewers and make getting involved feel more achievable.
+            * Show an achievable contribution. Help viewers imagine a role for themselves, including small, everyday ways to help.
+            * Make the relationship easy to follow. Establish who the people are, what brought them together, and why their connection matters.
+            * Keep the memorable human moments. Specific details and visible community impact give people something to connect with and remember.
+            * Offer a clear next step close to home. Connect the story to a relevant opportunity and make it easy to find out how to participate.
+
+
+            5. Change final slide text to: 
+Help people see what’s possible and where to begin.
+Stories of service can strengthen confidence in contributing and comfort connecting across differences. Our findings point toward pairing those stories with relevant local opportunities and a clear next step.
+Explore the report and Practical Playbook for findings on audience responses, storytelling choices, advertising performance, and calls to action that connect viewers with opportunities to participate. Watch the videos to explore the stories behind the research.
+Buttons at the bottom:
+            * Download the report
+            * Download the Practical Playbook
+            * Watch the videos
+
+
+Other Smaller things:
+            * Keep squiggles as they are 
+            * Keep the colored hands at the end. 
+            * For the segment names (Dismissive, Reluctant, Uncertain, etc.), the accompanying photos are a bit jumbled up and don’t match the right group (I probably labelled them wrong in Canva). I will share a screenshot of the correctly labelled cards. 
+  
+
+            * Related to that, would it be possible to remove the white background for the segment cards and and top little colored portion? We think it might look sleeker that way. 
+            * For the 70% vs 30% numbers on interest in connecting across lines of difference, we think it might be better as a bar chart. Can we make it a chart that looks similar to the “Regional” and “National” chart near the bottom? 
+  
+
+            * When we say “Select a market to learn more”, can we change that to “Select a market to watch the region-specific videos.”
+            * We are going to add a third button to the header navigation and at the end of the website where there’s a download button, for a resource where the button can read as “Download the Storytelling Checklist.”
+            * I am still confirming what videos to include. I am awaiting final confirmation but sounds like they prefer to have them all up there on the video page of the site. It may be worthwhile to explore a filter button where you can look at long form and short form videos, and animated versus documentary style (or maybe 4 filters, short doc, long doc, short animation, long animation). Still confirming their preference but seems like they want them all on there but perhaps better organized on there. 
+            * The report PDF will not be ready until next week. I could share a draft if helpful but it’s not quite ready. I put a placeholder 1-page PDF in the Google Drive in case that helps to at least get something setup with the links. 
+            * Assuming section 8 is the four videos under the header “Americans in the survey were randomly assigned to watch one of three StoryCorps stories or a control video”, all the current videos in there are correctly linked! So all good there. 
+            * In the project footer, I think how we have it with the logos and note on the right looks food. Open to suggestions for other things to include in the footer. Seems like you can see the download and video page buttons on the top at all times so not sure it makes sense to also put that on the footer. So think it’s fine as is unless you have other ideas. 
+            * For the site title and description, dropping in some text here, and feel free to add anything else as well
+            * Site title: - Shared Purpose: Inspiring Service and Connection Through Storytelling
+            * Description: Explore what stories of service can teach us about encouraging Americans to volunteer and connect across differences, with practical tips for creating and sharing content.
+Technical things: 
+            * For GitHub, I just saw your email so will wait to hear from their team but if necessary we can definitely either piggyback off of the Beacon one or I can set one up for our team. 
+            * And just saw your email about the subdomain with the StoryCorps site so hopefully you have what you need from them soon. 
+            * Confirming the subdomain will be sharedpurpose.storycorps.org 
+            * I just connected you with the StoryCorps web team. I feel like the only real thing we’ll need to do is find a way to link to the custom subdomain site on the main StoryCorps site, but feel free to chime in there if there’s other things that need to be addressed to make sure the report is setup right.
