@@ -45,11 +45,7 @@
 		"stories-contributing": {
 			"_section": 2,
 			"treatment": "stage",
-			"squiggleBefore": true,
-			"squiggle": {
-				"variant": "meander",
-				"tone": "oxblood"
-			},
+			"squiggleBefore": false,
 			"stage": {
 				"height": "120svh",
 				"mode": "flow"
@@ -101,11 +97,7 @@
 		"typology": {
 			"_section": 5,
 			"treatment": "stage",
-			"squiggleBefore": true,
-			"squiggle": {
-				"variant": "wave",
-				"tone": "charcoal"
-			},
+			"squiggleBefore": false,
 			"stage": {
 				"height": "130svh",
 				"mode": "flow"
@@ -157,11 +149,7 @@
 		"belonging": {
 			"_section": 8,
 			"treatment": "stage",
-			"squiggleBefore": true,
-			"squiggle": {
-				"variant": "loop-left",
-				"tone": "oxblood"
-			},
+			"squiggleBefore": false,
 			"stage": {
 				"height": "140svh",
 				"mode": "flow"
@@ -177,11 +165,6 @@
 		"methods": {
 			"_section": 9,
 			"treatment": "stage",
-			"squiggleBefore": true,
-			"squiggle": {
-				"variant": "ribbon",
-				"tone": "olive"
-			},
 			"stage": {
 				"height": "140svh",
 				"mode": "flow"
@@ -257,11 +240,7 @@
 		"large-quotes": {
 			"_section": 15,
 			"treatment": "stage",
-			"squiggleBefore": true,
-			"squiggle": {
-				"variant": "spiral",
-				"tone": "charcoal"
-			},
+			"squiggleBefore": false,
 			"stage": {
 				"height": "auto",
 				"mode": "flow"
@@ -275,11 +254,7 @@
 		"next-steps": {
 			"_section": 16,
 			"treatment": "stage",
-			"squiggleBefore": true,
-			"squiggle": {
-				"variant": "meander",
-				"tone": "oxblood"
-			},
+			"squiggleBefore": false,
 			"stage": {
 				"height": "auto",
 				"mode": "flow"
@@ -293,11 +268,7 @@
 		"regional-markets": {
 			"_section": 17,
 			"treatment": "stage",
-			"squiggleBefore": true,
-			"squiggle": {
-				"variant": "wave",
-				"tone": "olive"
-			},
+			"squiggleBefore": false,
 			"stage": {
 				"height": "125svh",
 				"mode": "flow"
@@ -311,11 +282,7 @@
 		"regional-ctr": {
 			"_section": 18,
 			"treatment": "stage",
-			"squiggleBefore": true,
-			"squiggle": {
-				"variant": "ribbon",
-				"tone": "charcoal"
-			},
+			"squiggleBefore": false,
 			"stage": {
 				"height": "125svh",
 				"mode": "flow"
