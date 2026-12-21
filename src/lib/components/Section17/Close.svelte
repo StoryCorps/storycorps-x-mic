@@ -351,7 +351,7 @@
 		gap: var(--space-5);
 		box-sizing: border-box;
 		width: 100%;
-		padding: clamp(2.5rem, 6vw, 3.5rem) clamp(2.35rem, 6vw, 3.35rem) clamp(2rem, 5vw, 3rem);
+		padding: clamp(2.5rem, 6vw, 3.5rem) clamp(2.35rem, 6vw, 3.35rem) clamp(3rem, 7vw, 4.25rem);
 		opacity: 0;
 		transform: translate3d(0, 1.5rem, 0);
 	}
@@ -470,16 +470,16 @@
 
 	@media (max-width: 720px) {
 		.close {
-			padding: var(--space-5) max(var(--gutter), 0.75rem);
+			padding: var(--space-5) 0.5rem;
 		}
 
 		.close__panel {
-			width: min(100%, calc(var(--column) - 0.25rem));
+			width: 100%;
 		}
 
 		.close__content {
 			gap: var(--space-4);
-			padding: 1.65rem 2.35rem 1.5rem;
+			padding: 1.65rem 1.5rem 2.5rem;
 		}
 
 		.close__headline {
