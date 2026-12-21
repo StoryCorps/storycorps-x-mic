@@ -104,7 +104,7 @@
 	.methods-slide__intro {
 		display: flex;
 		flex-direction: column;
-		gap: var(--space-5);
+		gap: var(--space-3);
 		width: min(100%, var(--column));
 		margin-inline: auto;
 		text-align: left;
@@ -119,10 +119,10 @@
 	}
 
 	.methods-slide__headline {
-		font-size: var(--fs-h2);
+		font-size: var(--fs-lead);
 		font-weight: var(--fw-bold);
-		line-height: var(--lh-tight);
-		text-wrap: balance;
+		line-height: var(--lh-snug);
+		text-wrap: pretty;
 		--reveal-o: var(--in-head);
 	}
 

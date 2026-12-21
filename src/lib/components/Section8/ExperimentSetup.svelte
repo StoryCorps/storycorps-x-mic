@@ -32,13 +32,23 @@
 	/** Matches ExperimentCards `grid-template-columns: repeat(2, …)` at max-width 960px. */
 	const GRID_2COL_MQ = '(max-width: 960px)';
 
+	/** Default portrait frame (234×411) and max width from ExperimentCards. */
+	const FRAME_ASPECT = 234 / 411;
+	const FRAME_MAX_W_PX = 14.5 * 16;
+
 	/**
-	 * Pin at 2×2 grid sizes: shrink frame height/width so header + copy + 2×2 cards
-	 * fit in the sticky viewport with a little bottom padding (tablet + mobile).
+	 * Fit header + copy + cards in the sticky viewport with a little bottom padding.
+	 * 2×2 (tablet / mobile): squeeze frame height. 4-across (desktop): shrink frames
+	 * proportionally only when the natural row would spill on short windows.
 	 */
 	const bindViewportFit: Attachment<HTMLElement> = (node) => {
 		const twoByTwoMq = window.matchMedia(GRID_2COL_MQ);
 		let raf = 0;
+
+		const clearFit = () => {
+			node.style.removeProperty('--experiment-frame-max');
+			node.style.removeProperty('--experiment-frame-h');
+		};
 
 		const navPx = () => {
 			const probed = document.querySelector('header.nav, .nav')?.getBoundingClientRect().height;
@@ -50,12 +60,6 @@
 
 		const fit = () => {
 			raf = 0;
-			if (!twoByTwoMq.matches) {
-				node.style.removeProperty('--experiment-frame-max');
-				node.style.removeProperty('--experiment-frame-h');
-				return;
-			}
-
 			const inner = node.closest('.shell__inner');
 			let shellPadY = 0;
 			if (inner) {
@@ -82,6 +86,23 @@
 			const card = node.querySelector('.card');
 			const cardGap = card ? Number.parseFloat(getComputedStyle(card).gap) || 8 : 8;
 			const gridGap = cards ? Number.parseFloat(getComputedStyle(cards).gap) || 16 : 16;
+
+			if (!twoByTwoMq.matches) {
+				const gridW = cards?.clientWidth || node.clientWidth;
+				const naturalW = Math.min(FRAME_MAX_W_PX, (gridW - 3 * gridGap) / 4);
+				const naturalH = naturalW / FRAME_ASPECT;
+				const chrome = padTop + headerH + bodyH + stackGaps + labelH + cardGap;
+				const fitH = avail - chrome;
+				if (fitH >= naturalH) {
+					clearFit();
+					return;
+				}
+				const frameH = Math.max(MIN_FRAME_H_PX, fitH);
+				node.style.setProperty('--experiment-frame-max', `${Math.floor(frameH * FRAME_ASPECT)}px`);
+				node.style.setProperty('--experiment-frame-h', `${Math.floor(frameH)}px`);
+				return;
+			}
+
 			const rows = 2;
 
 			/* Keep width near the column; only the organic height is squeezed. */

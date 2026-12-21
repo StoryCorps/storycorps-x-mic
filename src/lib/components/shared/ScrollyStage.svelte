@@ -76,6 +76,8 @@
 	let panelEl: HTMLElement | undefined = $state();
 	/** Natural panel content height (px). */
 	let contentH = $state(0);
+	/** Rendered pin height (px) — drives the tall-pin sticky offset. */
+	let pinH = $state(0);
 
 	const isNarrow = new MediaQuery('(max-width: 720px)');
 	const narrowUnpin = $derived(isNarrow.current && narrowMode === 'unpin' && reveal !== 'immediate');
@@ -91,6 +93,16 @@
 		const vh = innerHeight.current ?? 0;
 		if (vh <= 0 || contentH <= 0) return false;
 		return contentH > vh + 12;
+	});
+
+	/**
+	 * Tall pins stick with their bottom edge on the viewport bottom (negative top),
+	 * so the lower part of the slide is reachable instead of clipped below the fold.
+	 */
+	const pinTop = $derived.by(() => {
+		const vh = innerHeight.current ?? 0;
+		if (!tall || vh <= 0 || pinH <= 0) return undefined;
+		return `${Math.min(0, vh - pinH)}px`;
 	});
 
 	const resolvedHeight = $derived.by(() => {
@@ -118,14 +130,19 @@
 			return;
 		}
 
+		const pin = panel.parentElement;
 		const measure = () => {
 			contentH = Math.ceil(panel.scrollHeight);
+			pinH = Math.ceil(pin?.offsetHeight ?? 0);
 		};
 
 		measure();
 		const ro =
 			typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => measure()) : null;
 		ro?.observe(panel);
+		if (pin) ro?.observe(pin);
+		// The panel box is viewport-sized; watch its content so overflow growth re-measures.
+		for (const child of panel.children) ro?.observe(child);
 
 		return () => {
 			ro?.disconnect();
@@ -176,6 +193,7 @@
 		className
 	]}
 	style:--stage-h={resolvedHeight}
+	style:--pin-top={pinTop}
 	style:--p={progress}
 	data-progress={progress.toFixed(3)}
 	data-source={source || undefined}
@@ -240,6 +258,7 @@
 	 * content + scrub tail so readers can scroll through before the next handoff.
 	 */
 	.stage--tall .stage__pin {
+		top: var(--pin-top, 0);
 		height: auto;
 		min-height: 100svh;
 		overflow: visible;

@@ -206,6 +206,86 @@
 		}
 	}
 
+	/* Short desktop windows: condense so body, chart, and corner quote fit one pin. */
+	@media (min-width: 721px) and (max-height: 880px) {
+		.positive {
+			gap: var(--space-4);
+		}
+
+		.positive__header-slot {
+			height: 2.25rem;
+		}
+
+		.positive__body-slot {
+			min-height: 0;
+		}
+
+		.positive__body {
+			font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.3rem);
+		}
+
+		.positive__chart :global(.chart--avatars) {
+			padding: var(--space-4) var(--space-5);
+		}
+
+		.positive__chart :global(.chart--avatars .chart__header) {
+			margin-bottom: var(--space-3);
+		}
+
+		.positive__chart :global(.chart--avatars .chart__title) {
+			font-size: clamp(1.05rem, 0.95rem + 0.35vw, 1.2rem);
+		}
+
+		.positive__chart :global(.chart--avatars .chart__rows) {
+			gap: 0.7rem;
+		}
+
+		.positive__chart :global(.chart--avatars .row) {
+			grid-template-columns: minmax(6.5rem, 8rem) 2.75rem minmax(0, 1fr);
+		}
+
+		.positive__chart :global(.chart--avatars .row__avatar) {
+			width: 2.75rem;
+			height: 2.75rem;
+			border-width: 2px;
+		}
+
+		.positive__chart :global(.chart--avatars .row__track) {
+			height: 1.85rem;
+		}
+	}
+
+	@media (min-width: 721px) and (max-height: 640px) {
+		.positive {
+			gap: var(--space-3);
+		}
+
+		.positive__header-slot {
+			height: 1.75rem;
+		}
+
+		.positive__chart :global(.chart__label) {
+			display: none;
+		}
+
+		.positive__chart :global(.chart--avatars .chart__rows) {
+			gap: 0.55rem;
+		}
+
+		.positive__chart :global(.chart--avatars .row) {
+			grid-template-columns: minmax(6.5rem, 8rem) 2.35rem minmax(0, 1fr);
+		}
+
+		.positive__chart :global(.chart--avatars .row__avatar) {
+			width: 2.35rem;
+			height: 2.35rem;
+		}
+
+		.positive__chart :global(.chart--avatars .row__track) {
+			height: 1.6rem;
+		}
+	}
+
 	@media (max-width: 720px) {
 		.flourish--tl {
 			display: none;
