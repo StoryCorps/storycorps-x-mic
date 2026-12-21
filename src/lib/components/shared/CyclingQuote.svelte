@@ -574,6 +574,30 @@
 		.cycling-quote--desktop-chip:not(.cycling-quote--expanded) .cycling-quote__footprint {
 			width: min(16.5rem, calc(100vw - 1rem));
 		}
+
+		/*
+		 * Card behind the popup quote opened from the chip (matches the mobile popover). Drawn as an outset
+		 * pseudo so the measured shell / probe widths stay untouched.
+		 */
+		.cycling-quote--desktop-chip.cycling-quote--expanded {
+			--card-inset-x: 0.75rem;
+			--card-inset-top: 0.6rem;
+			--card-inset-bottom: 0.6rem;
+			right: calc(clamp(0.6rem, 1.6vw, 1rem) + var(--card-inset-x));
+			bottom: calc(clamp(0.55rem, 1.5vh, 0.9rem) + var(--card-inset-bottom));
+		}
+
+		.cycling-quote--desktop-chip.cycling-quote--expanded::before {
+			content: '';
+			position: absolute;
+			inset: calc(-1 * var(--card-inset-top)) calc(-1 * var(--card-inset-x))
+				calc(-1 * var(--card-inset-bottom));
+			z-index: -1;
+			border: 2px solid var(--color-charcoal);
+			border-radius: 0.65rem;
+			background: var(--color-cream);
+			pointer-events: none;
+		}
 	}
 
 	/* Match FixedSource info chip: viewport-fixed, mirrored bottom corners. */

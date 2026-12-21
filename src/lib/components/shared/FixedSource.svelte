@@ -258,7 +258,7 @@
 		desktopChip && expanded && shellHeight != null && 'fixed-source--sized'
 	]}
 	style:height={(!useChip || (desktopChip && expanded)) && shellHeight != null
-		? `${shellHeight}px`
+		? `calc(${shellHeight}px + var(--panel-chrome-y, 0px))`
 		: undefined}
 	style:--fade-ms="{FADE_MS}ms"
 	aria-live="polite"
@@ -501,6 +501,26 @@
 		background: var(--color-charcoal);
 		color: rgba(245, 240, 232, 0.88);
 		box-shadow: none;
+	}
+
+	/* Desktop popup (opened from the chip) — same card as the mobile panel, content-width. */
+	@media (min-width: 721px) {
+		.fixed-source--desktop-chip.fixed-source--expanded {
+			--panel-pad-y: 0.5rem;
+			--panel-border: 2px;
+			--panel-chrome-y: calc(2 * (var(--panel-pad-y) + var(--panel-border)));
+			padding: var(--panel-pad-y) 0.4rem var(--panel-pad-y) 0.75rem;
+			border: var(--panel-border) solid var(--color-charcoal);
+			border-radius: 0.65rem;
+			background: var(--color-cream);
+			color: var(--color-ink-muted);
+		}
+
+		.source--light.fixed-source--desktop-chip.fixed-source--expanded {
+			border-color: var(--color-cream);
+			background: var(--color-charcoal);
+			color: rgba(245, 240, 232, 0.88);
+		}
 	}
 
 	.fixed-source--sized {
