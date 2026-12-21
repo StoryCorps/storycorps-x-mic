@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { Pointer } from '@lucide/svelte';
 	import ClickIcon from '#lib/components/shared/ClickIcon.svelte';
 	import VideoModal from '#lib/components/shared/VideoModal.svelte';
 	import type { Market } from '#lib/content/types.ts';
@@ -54,7 +55,8 @@
 {#if markets.length > 0}
 	<div class="picker">
 		<p class={['picker__prompt', stagger && 'picker__prompt--reveal']}>
-			<ClickIcon class="picker__icon" size={22} />
+			<ClickIcon class="picker__icon picker__icon--click" size={22} />
+			<Pointer class="picker__icon picker__icon--swipe" size={22} strokeWidth={2} aria-hidden="true" />
 			<span>Select a market to watch the <span class="nowrap">region-specific</span> videos.</span>
 		</p>
 
@@ -189,6 +191,10 @@
 		height: auto;
 	}
 
+	.picker__prompt :global(.picker__icon--swipe) {
+		display: none;
+	}
+
 	@media (max-width: 720px) {
 		.picker {
 			align-items: stretch;
@@ -218,8 +224,19 @@
 			scroll-snap-type: x mandatory;
 			scroll-padding-inline: var(--gutter);
 			overscroll-behavior-x: contain;
-			touch-action: pan-x pinch-zoom;
+			/* pan-y too, or a vertical swipe that starts on a card can't scroll the page. */
+			touch-action: pan-x pan-y pinch-zoom;
 			scrollbar-width: none;
+		}
+
+		/* Cards swipe on mobile, so the prompt shows a pointer nudging sideways instead of a click. */
+		.picker__prompt :global(.picker__icon--click) {
+			display: none;
+		}
+
+		.picker__prompt :global(.picker__icon--swipe) {
+			display: block;
+			animation: picker-swipe-nudge 1.8s ease-in-out infinite;
 		}
 
 		.cards::-webkit-scrollbar {
@@ -250,6 +267,20 @@
 
 		.card {
 			transition: none;
+		}
+
+		.picker__prompt :global(.picker__icon--swipe) {
+			animation: none;
+		}
+	}
+
+	@keyframes picker-swipe-nudge {
+		0%,
+		100% {
+			transform: translateX(-0.2rem);
+		}
+		50% {
+			transform: translateX(0.2rem);
 		}
 	}
 </style>
