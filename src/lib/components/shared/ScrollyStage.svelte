@@ -312,6 +312,16 @@
 		min-height: calc(100dvh - var(--nav-height));
 	}
 
+	/* Mobile: 100lvh left too much empty space between short sections. */
+	@media (max-width: 720px) {
+		.stage--immediate:not(.hero),
+		.stage--immediate:not(.hero) .stage__pin,
+		.stage--immediate:not(.hero) .stage__panel {
+			min-height: 80vh;
+			min-height: 80lvh;
+		}
+	}
+
 	/* Progress-driven slides: keep the panel solid; children scrub with --p. */
 	.stage--panel-static .stage__panel {
 		opacity: 1;
@@ -326,13 +336,13 @@
 	/*
 	 * Narrow unpin (default ≤720px): no sticky track — avoids empty 180svh
 	 * scroll while keeping reveals fully landed (--p = 1). Each slide still
-	 * fills at least one screen, content centered, so sections read as
+	 * fills at least 80lvh, content centered, so sections read as
 	 * separate panels rather than a stacked column.
 	 */
 	.stage--narrow-unpin {
 		height: auto;
-		min-height: 100vh;
-		min-height: 100lvh;
+		min-height: 80vh;
+		min-height: 80lvh;
 	}
 
 	.stage--narrow-unpin .stage__pin {
@@ -343,8 +353,8 @@
 
 	.stage--narrow-unpin .stage__panel {
 		height: auto;
-		min-height: 100vh;
-		min-height: 100lvh;
+		min-height: 80vh;
+		min-height: 80lvh;
 		/* Extra top pad offsets the fixed nav so content centers in the visible area. */
 		padding-block: calc(var(--nav-height) + var(--space-7)) var(--space-7);
 		opacity: 1;
