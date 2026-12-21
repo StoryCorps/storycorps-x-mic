@@ -76,7 +76,10 @@
 	}
 
 	function onWindowKeydown(event: KeyboardEvent) {
-		if (menuOpen && event.key === 'Escape') closeMenu();
+		if (menuOpen && event.key === 'Escape') {
+			closeMenu();
+			headerEl?.querySelector<HTMLButtonElement>('.nav__toggle')?.focus();
+		}
 	}
 </script>
 

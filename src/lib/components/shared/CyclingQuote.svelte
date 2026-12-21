@@ -398,7 +398,7 @@
 		role="region"
 		aria-roledescription="carousel"
 		aria-label="Cycling focus group quotes"
-		aria-live="polite"
+		aria-live={autoplayPaused ? 'polite' : 'off'}
 	>
 		{#if placement === 'corner' && !isMobile.current}
 			<div class="cycling-quote__footprint" bind:this={footprintEl} aria-hidden="true">
@@ -667,7 +667,7 @@
 		font: inherit;
 		cursor: pointer;
 		pointer-events: auto;
-		color: color-mix(in srgb, var(--color-charcoal) 62%, transparent);
+		color: var(--color-ink-muted);
 		background: transparent;
 		box-shadow: none;
 		transition: color 140ms ease;

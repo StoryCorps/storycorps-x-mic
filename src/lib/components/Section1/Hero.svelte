@@ -18,13 +18,13 @@
 
 <ScrollyStage id={section.slug} {height} class="hero" reveal="immediate">
 	{#snippet backdrop()}
-		<div class="hero__media" style:--poster="url({media.poster})">
-			<video autoplay muted loop playsinline preload="metadata" poster={media.poster}>
+		<div class="hero__media" style:--poster="url({media.poster})" aria-hidden="true">
+			<video autoplay muted loop playsinline preload="metadata" poster={media.poster} tabindex="-1">
 				<source src={media.webm} type="video/webm" />
 				<source src={media.mp4} type="video/mp4" />
 			</video>
 		</div>
-		<div class="hero__overlay"></div>
+		<div class="hero__overlay" aria-hidden="true"></div>
 	{/snippet}
 	<div
 		class="hero__fade"

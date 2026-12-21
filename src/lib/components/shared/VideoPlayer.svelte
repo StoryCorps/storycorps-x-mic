@@ -30,6 +30,7 @@
 	let duration = $state(0);
 	let scrubbing = $state(false);
 	let seekProgress = $state(0);
+	let shareStatus = $state('');
 
 	const progress = $derived(duration > 0 ? (current / duration) * 100 : 0);
 	const rangeValue = $derived(scrubbing ? seekProgress : progress);
@@ -102,6 +103,8 @@
 		if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
 			try {
 				await navigator.clipboard.writeText(url);
+				shareStatus = 'Link copied';
+				window.setTimeout(() => (shareStatus = ''), 3000);
 			} catch {
 				/* ignore */
 			}
@@ -179,6 +182,7 @@
 					max="100"
 					step="0.1"
 					value={rangeValue}
+					aria-valuetext={timeLabel}
 					style:--progress="{rangeValue}%"
 					oninput={(e) => onScrubInput(Number(e.currentTarget.value))}
 					onchange={(e) => onScrubCommit(Number(e.currentTarget.value))}
@@ -190,6 +194,7 @@
 			<button type="button" class="player__btn player__btn--share" aria-label="Share" onclick={share}>
 				<Share2 size={20} strokeWidth={2} aria-hidden="true" />
 			</button>
+			<span class="visually-hidden" role="status">{shareStatus}</span>
 		</div>
 	</div>
 </div>

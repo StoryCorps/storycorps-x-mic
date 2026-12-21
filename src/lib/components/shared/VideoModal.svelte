@@ -21,6 +21,7 @@
 	} = $props();
 
 	let closeBtnEl = $state<HTMLButtonElement | null>(null);
+	let panelEl = $state<HTMLDivElement | null>(null);
 	let restoreFocusEl = $state<HTMLElement | null>(null);
 
 	/** Escape sticky `overflow: hidden` / transformed ancestors so fixed covers the viewport. */
@@ -41,9 +42,35 @@
 	}
 
 	function onWindowKeydown(event: KeyboardEvent) {
-		if (!open || event.key !== 'Escape') return;
-		event.preventDefault();
-		close();
+		if (!open) return;
+		if (event.key === 'Escape') {
+			event.preventDefault();
+			close();
+		} else if (event.key === 'Tab') {
+			trapFocus(event);
+		}
+	}
+
+	/** aria-modal doesn't stop Tab from reaching the page behind; wrap focus inside the panel. */
+	function trapFocus(event: KeyboardEvent) {
+		if (!panelEl) return;
+		const focusables = [
+			...panelEl.querySelectorAll<HTMLElement>(
+				'button, [href], input, select, textarea, video[tabindex], [tabindex]:not([tabindex="-1"])'
+			)
+		].filter((el) => !el.hasAttribute('disabled') && el.offsetParent !== null);
+		if (focusables.length === 0) return;
+		const first = focusables[0];
+		const last = focusables[focusables.length - 1];
+		const active = document.activeElement;
+		const inside = active instanceof Node && panelEl.contains(active);
+		if (event.shiftKey && (active === first || !inside)) {
+			event.preventDefault();
+			last.focus();
+		} else if (!event.shiftKey && (active === last || !inside)) {
+			event.preventDefault();
+			first.focus();
+		}
 	}
 
 	$effect(() => {
@@ -74,6 +101,7 @@
 		onpointerdown={onBackdropPointerdown}
 	>
 		<div
+			bind:this={panelEl}
 			class="modal__panel"
 			role="dialog"
 			aria-modal="true"

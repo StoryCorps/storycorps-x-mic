@@ -202,7 +202,8 @@
 >
 	<div class="stage__pin">
 		{#if backdrop}
-			<div class="stage__backdrop" aria-hidden="true">
+			<!-- Not aria-hidden: corner quotes render here. Decorative children hide themselves. -->
+			<div class="stage__backdrop">
 				{@render backdrop()}
 			</div>
 		{/if}
