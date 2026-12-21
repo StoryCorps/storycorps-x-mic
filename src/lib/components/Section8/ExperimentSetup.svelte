@@ -58,6 +58,15 @@
 			return Number.isFinite(rem) ? rem * 16 : 68;
 		};
 
+		/*
+		 * Budget against the sticky pin, not the live window: iOS innerHeight
+		 * changes as the toolbar collapses mid-scroll. min() keeps desktop tall
+		 * pins (height: auto) on the viewport.
+		 */
+		const pin = node.closest('.stage__pin');
+		const viewportH = () =>
+			Math.min(window.innerHeight, pin?.clientHeight || window.innerHeight);
+
 		const fit = () => {
 			raf = 0;
 			const inner = node.closest('.shell__inner');
@@ -69,7 +78,7 @@
 			}
 
 			/* Content box under the nav, inside shell padding, with bottom air. */
-			const avail = window.innerHeight - navPx() - BOTTOM_PAD_PX - shellPadY;
+			const avail = viewportH() - navPx() - BOTTOM_PAD_PX - shellPadY;
 			const header = node.querySelector('.experiment__header-slot');
 			const body = node.querySelector('.experiment__body');
 			const cards = node.querySelector('.cards');
@@ -115,14 +124,20 @@
 			node.style.setProperty('--experiment-frame-max', `${Math.floor(frameW)}px`);
 			node.style.setProperty('--experiment-frame-h', `${Math.floor(frameH)}px`);
 
-			/* Second pass — squish height further if the block still spills. */
+			/*
+			 * Second pass — squish height further if the block still spills.
+			 * Measured relative to the pin so the result doesn't depend on how far
+			 * the section has scrolled in (that fed back into ResizeObserver as jitter).
+			 */
 			requestAnimationFrame(() => {
-				const top = node.getBoundingClientRect().top;
-				const bottomLimit = window.innerHeight - BOTTOM_PAD_PX;
-				const usedBottom = node.getBoundingClientRect().bottom;
+				const rect = node.getBoundingClientRect();
+				const pinTop = pin?.getBoundingClientRect().top ?? 0;
+				const top = rect.top - pinTop;
+				const bottomLimit = viewportH() - BOTTOM_PAD_PX;
+				const usedBottom = rect.bottom - pinTop;
 				if (usedBottom <= bottomLimit || top < 0) return;
 				const allowed = bottomLimit - top;
-				const used = node.getBoundingClientRect().height;
+				const used = rect.height;
 				if (used <= allowed || used < 1) return;
 				frameH = Math.max(MIN_FRAME_H_PX, frameH * (allowed / used));
 				node.style.setProperty('--experiment-frame-h', `${Math.floor(frameH)}px`);
