@@ -55,7 +55,7 @@
 	<div class="picker">
 		<p class={['picker__prompt', stagger && 'picker__prompt--reveal']}>
 			<ClickIcon class="picker__icon" size={22} />
-			<span>Select a market to watch the region-specific videos.</span>
+			<span>Select a market to watch the <span class="nowrap">region-specific</span> videos.</span>
 		</p>
 
 		<ul
@@ -119,6 +119,10 @@
 		opacity: var(--in-prompt);
 		transform: translate3d(0, calc((1 - var(--in-prompt)) * 1.25rem), 0);
 		will-change: opacity, transform;
+	}
+
+	.nowrap {
+		white-space: nowrap;
 	}
 
 	.picker__prompt :global(.picker__icon) {
@@ -188,6 +192,12 @@
 	@media (max-width: 720px) {
 		.picker {
 			align-items: stretch;
+		}
+
+		/* Left-aligned lockup like the Typology prompt — keeps the icon beside wrapped text. */
+		.picker__prompt {
+			justify-content: flex-start;
+			text-align: left;
 		}
 
 		.cards {
