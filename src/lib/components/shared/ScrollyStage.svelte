@@ -277,28 +277,28 @@
 	}
 
 	/*
-	 * Immediate stages: 100dvh is a floor, not a ceiling. Tall copy can grow.
+	 * Immediate stages: 100lvh is a floor, not a ceiling. Tall copy can grow.
 	 * Hero sits under the nav-slot, so it must subtract --nav-height or the
 	 * bottom (scroll cue) falls below the fold.
 	 */
 	.stage--immediate {
 		height: auto;
 		min-height: 100vh;
-		min-height: 100dvh;
+		min-height: 100lvh;
 	}
 
 	.stage--immediate .stage__pin {
 		position: relative;
 		height: auto;
 		min-height: 100vh;
-		min-height: 100dvh;
+		min-height: 100lvh;
 		overflow: visible;
 	}
 
 	.stage--immediate .stage__panel {
 		height: auto;
 		min-height: 100vh;
-		min-height: 100dvh;
+		min-height: 100lvh;
 		opacity: 1;
 		transform: none;
 		will-change: auto;
@@ -323,12 +323,15 @@
 	}
 
 	/*
-	 * Narrow unpin (default ≤720px): content-sized, no sticky track —
-	 * avoids empty 180svh scroll while keeping reveals fully landed (--p = 1).
+	 * Narrow unpin (default ≤720px): no sticky track — avoids empty 180svh
+	 * scroll while keeping reveals fully landed (--p = 1). Each slide still
+	 * fills at least one screen, content centered, so sections read as
+	 * separate panels rather than a stacked column.
 	 */
 	.stage--narrow-unpin {
 		height: auto;
-		min-height: 0;
+		min-height: 100vh;
+		min-height: 100lvh;
 	}
 
 	.stage--narrow-unpin .stage__pin {
@@ -339,9 +342,10 @@
 
 	.stage--narrow-unpin .stage__panel {
 		height: auto;
-		/* Document-flow sections sit under a fixed nav; full --nav-height here
-		 * leaves a huge empty band after SquiggleDividers. Keep a light top pad. */
-		padding-top: var(--space-4);
+		min-height: 100vh;
+		min-height: 100lvh;
+		/* Extra top pad offsets the fixed nav so content centers in the visible area. */
+		padding-block: calc(var(--nav-height) + var(--space-7)) var(--space-7);
 		opacity: 1;
 		transform: none;
 		will-change: auto;
@@ -355,10 +359,11 @@
 		height: var(--stage-h);
 	}
 
+	/* svh, not dvh: the pin must not resize while the iOS toolbar animates. */
 	.stage--narrow-pin .stage__pin {
-		height: 100dvh;
-		max-height: 100dvh;
-		min-height: 100dvh;
+		height: 100svh;
+		max-height: 100svh;
+		min-height: 100svh;
 		overflow-x: clip;
 		overflow-y: auto;
 		-webkit-overflow-scrolling: touch;
