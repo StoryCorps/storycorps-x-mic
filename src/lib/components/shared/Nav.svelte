@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { Home } from '@lucide/svelte';
+	import { Home, Menu, X } from '@lucide/svelte';
 	import { appPath, assetUrl } from '#lib/paths.ts';
 	import type { SiteCopy } from '#lib/content/types.ts';
 
@@ -61,10 +61,29 @@
 	const ICON_DOWNLOAD = '/media/figma/nav/icon-download.svg';
 	const ICON_CHECKLIST = '/media/figma/nav/icon-checklist.svg';
 	const ICON_PLAY = '/media/figma/nav/icon-play.svg';
+
+	/** Compact (≤1100px) dropdown menu. */
+	let menuOpen = $state(false);
+	let headerEl: HTMLElement | undefined = $state();
+
+	function closeMenu() {
+		menuOpen = false;
+	}
+
+	/* composedPath, not target.contains — the toggle swaps its icon on click, detaching the target. */
+	function onWindowClick(event: MouseEvent) {
+		if (menuOpen && headerEl && !event.composedPath().includes(headerEl)) closeMenu();
+	}
+
+	function onWindowKeydown(event: KeyboardEvent) {
+		if (menuOpen && event.key === 'Escape') closeMenu();
+	}
 </script>
 
+<svelte:window onclick={onWindowClick} onkeydown={onWindowKeydown} />
+
 <div class="nav-slot">
-	<header class="nav">
+	<header class="nav" bind:this={headerEl}>
 		<div class="nav__inner">
 			<div class="nav__brand">
 				<a class="nav__logo-link" href={STORYCORPS_URL} target="_blank" rel="noreferrer">
@@ -143,6 +162,48 @@
 					</a>
 				{/if}
 			</nav>
+
+			<div class="nav__compact">
+				<button
+					type="button"
+					class="nav__btn nav__toggle"
+					aria-expanded={menuOpen}
+					aria-controls="nav-menu"
+					aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+					style:--btn-bg="url({assetUrl(BTN_WATCH)})"
+					onclick={() => (menuOpen = !menuOpen)}
+				>
+					{#if menuOpen}
+						<X class="nav__icon" size={24} aria-hidden="true" />
+					{:else}
+						<Menu class="nav__icon" size={24} aria-hidden="true" />
+					{/if}
+				</button>
+
+				{#if menuOpen}
+					<nav id="nav-menu" class="nav__menu" aria-label="Primary">
+						<a class="nav__menu-item" href={reportHref} onclick={closeMenu}>
+							<img src={assetUrl(ICON_DOWNLOAD)} width="24" height="24" alt="" />
+							<span>{reportAria}</span>
+						</a>
+						<a class="nav__menu-item" href={checklistHref} onclick={closeMenu}>
+							<img src={assetUrl(ICON_CHECKLIST)} width="24" height="24" alt="" />
+							<span>{checklistAria}</span>
+						</a>
+						{#if isVideosRoute}
+							<a class="nav__menu-item" href={appPath('/')} onclick={closeMenu}>
+								<Home class="nav__icon" size={24} aria-hidden="true" />
+								<span>{homeAria}</span>
+							</a>
+						{:else}
+							<a class="nav__menu-item" href={appPath('/videos')} onclick={closeMenu}>
+								<img src={assetUrl(ICON_PLAY)} width="24" height="24" alt="" />
+								<span>{watchAria}</span>
+							</a>
+						{/if}
+					</nav>
+				{/if}
+			</div>
 		</div>
 	</header>
 </div>
@@ -299,23 +360,71 @@
 		flex: none;
 	}
 
+	/* Compact menu: hamburger + dropdown, shown ≤1100px in place of the inline CTAs. */
+	.nav__compact {
+		display: none;
+	}
+
+	.nav__toggle {
+		min-width: 3.1875rem;
+		padding: 0 0.875rem;
+		cursor: pointer;
+	}
+
+	.nav__toggle:focus-visible,
+	.nav__menu-item:focus-visible {
+		outline: 2px solid var(--color-cream);
+		outline-offset: 2px;
+	}
+
+	/* Anchored to the fixed header (its containing block), right-aligned under the bar. */
+	.nav__menu {
+		position: absolute;
+		top: 100%;
+		right: clamp(0.5rem, 2vw, 1.25rem);
+		display: flex;
+		flex-direction: column;
+		min-width: min(18rem, calc(100vw - 1rem));
+		padding: var(--space-2) 0;
+		background: var(--color-charcoal);
+		border-radius: 0 0 var(--radius-card) var(--radius-card);
+		box-shadow: var(--shadow-card-active);
+	}
+
+	.nav__menu-item {
+		display: flex;
+		align-items: center;
+		gap: var(--space-3);
+		padding: var(--space-3) var(--space-5);
+		color: var(--color-cream);
+		font-size: 0.9375rem;
+		font-weight: var(--fw-bold);
+		line-height: 1.25;
+		text-decoration: none;
+	}
+
+	.nav__menu-item + .nav__menu-item {
+		border-top: 1px solid rgba(245, 240, 232, 0.12);
+	}
+
+	.nav__menu-item:hover {
+		background: rgba(245, 240, 232, 0.08);
+	}
+
+	.nav__menu-item img,
+	.nav__menu-item :global(.nav__icon) {
+		width: 1.35rem;
+		height: 1.35rem;
+		flex: none;
+	}
+
 	@media (max-width: 1100px) {
-		.nav__btn--watch,
-		.nav__btn--download {
-			min-width: 3.1875rem;
-			max-width: none;
-			padding: 0 0.875rem;
-			font-size: 0.875rem;
-			white-space: nowrap;
+		.nav__actions {
+			display: none;
 		}
 
-		.nav__label {
-			position: absolute;
-			width: 1px;
-			height: 1px;
-			overflow: hidden;
-			clip-path: inset(50%);
-			white-space: nowrap;
+		.nav__compact {
+			display: block;
 		}
 	}
 
@@ -352,10 +461,6 @@
 
 		.nav__divider img {
 			width: 2.25rem;
-		}
-
-		.nav__actions {
-			gap: var(--space-1);
 		}
 	}
 </style>
