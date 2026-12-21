@@ -205,7 +205,7 @@
 
 <main class="page">
 	<div class="page__inner">
-		<p><a class="back" href={appPath('/')}>← Back to the report</a></p>
+		<p><a class="back" href={appPath('/')}>← Back to the home page</a></p>
 
 		<header class="intro">
 			<DrawSquiggle

@@ -12,7 +12,7 @@
 		nav?.checklist_label ?? nav?.download_label ?? 'Download the|Storytelling Checklist'
 	);
 	const watchLabel = $derived(nav?.watch_label ?? 'Watch the|videos');
-	const homeLabel = $derived(nav?.home_label ?? 'Back to the|report');
+	const homeLabel = $derived(nav?.home_label ?? 'Back to the|home page');
 
 	const STORYCORPS_URL = 'https://storycorps.org/';
 	const MIC_URL = 'https://www.moreincommon.com/';
