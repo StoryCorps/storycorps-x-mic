@@ -2,7 +2,7 @@
 	import RichText from '#lib/components/shared/RichText.svelte';
 	import SectionShell from '#lib/components/shared/SectionShell.svelte';
 	import type { SlideProps } from '#lib/components/shared/slide.ts';
-	import { appPath, assetUrl, resolveAppHref } from '#lib/paths.ts';
+	import { appPath, assetUrl, fileLinkAttrs, resolveAppHref } from '#lib/paths.ts';
 	import type { Attachment } from 'svelte/attachments';
 
 	let { section, height }: SlideProps = $props();
@@ -67,7 +67,7 @@
 		): ResolvedCta => {
 			const watch = isWatchCta(href, label);
 			const checklist = !watch && isChecklistCta(href, label);
-			const resolvedHref = resolveAppHref(href) || (watch ? appPath('/videos') : '#download-report');
+			const resolvedHref = resolveAppHref(href) || (watch ? appPath('/videos') : resolveAppHref('#download-report'));
 			return {
 				key,
 				label: flatLabel(label),
@@ -162,8 +162,6 @@
 	};
 </script>
 
-<span id="download-report"></span>
-<span id="download-checklist"></span>
 <SectionShell
 	slug={section.slug}
 	{height}
@@ -229,6 +227,7 @@
 							<a
 								class="close__cta"
 								href={cta.href}
+								{...fileLinkAttrs(cta.href)}
 								aria-label={cta.label}
 								style:--cta-bg="url({assetUrl(cta.btnPath)})"
 							>

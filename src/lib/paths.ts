@@ -13,13 +13,28 @@ export function videoSharePath(videoId: string): string {
 	return `${appPath('/videos')}?v=${encodeURIComponent(videoId)}`;
 }
 
+/** Copy uses these placeholder anchors for the download CTAs; swap a PDF here when it's revised. */
+const DOWNLOADS: Record<string, string> = {
+	'#download-report': '/media/pdfs/Shared_Purpose_V23.pdf',
+	'#download-checklist': '/media/pdfs/Shared_Purpose_Checklist_V4.pdf'
+};
+
+/** PDFs open in a new tab (the browser viewer offers download) so the scrolly page keeps its place. */
+export function fileLinkAttrs(href: string): { target?: '_blank'; rel?: string } {
+	return /\.pdf(?:[?#]|$)/i.test(href) ? { target: '_blank', rel: 'noopener' } : {};
+}
+
 /**
- * Prefix known app routes with `paths.base` so prerender / GH Pages links stay in-base.
- * Leaves hashes, absolute URLs, and unknown paths unchanged.
+ * Prefix known app routes and `static/` files with `paths.base` so prerender / GH Pages
+ * links stay in-base. Download placeholders resolve to their PDFs. Leaves other hashes,
+ * absolute URLs, and unknown paths unchanged.
  */
 export function resolveAppHref(href: string | undefined | null): string {
 	const raw = (href ?? '').trim();
 	if (!raw) return '';
+	const download = DOWNLOADS[raw.toLowerCase()];
+	if (download) return assetUrl(download);
+	if (raw.startsWith('/media/')) return assetUrl(raw);
 	if (raw === '/') return appPath('/');
 	if (raw === '/videos' || raw.startsWith('/videos?') || raw.startsWith('/videos#')) {
 		return `${appPath('/videos')}${raw.slice('/videos'.length)}`;

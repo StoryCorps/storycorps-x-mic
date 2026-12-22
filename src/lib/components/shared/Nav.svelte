@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { Home, Menu, X } from '@lucide/svelte';
-	import { appPath, assetUrl } from '#lib/paths.ts';
+	import { appPath, assetUrl, fileLinkAttrs, resolveAppHref } from '#lib/paths.ts';
 	import type { SiteCopy } from '#lib/content/types.ts';
 
 	let { nav }: { nav?: SiteCopy['nav'] } = $props();
@@ -18,14 +18,14 @@
 	const MIC_URL = 'https://www.moreincommon.com/';
 
 	/** In-page hashes must still work from /videos/. */
-	function hashHref(href: string | undefined, fallback: string): string {
-		const raw = href?.trim() || fallback;
-		return raw.startsWith('#') ? `${appPath('/')}${raw}` : raw;
+	function navHref(href: string | undefined, fallback: string): string {
+		const resolved = resolveAppHref(href?.trim() || fallback);
+		return resolved.startsWith('#') ? `${appPath('/')}${resolved}` : resolved;
 	}
 
-	const reportHref = $derived(hashHref(nav?.report_href, '#download-report'));
+	const reportHref = $derived(navHref(nav?.report_href, '#download-report'));
 	const checklistHref = $derived(
-		hashHref(nav?.checklist_href ?? nav?.download_href, '#download-checklist')
+		navHref(nav?.checklist_href ?? nav?.download_href, '#download-checklist')
 	);
 
 	/** Full spoken/accessible label (strips `|` line breaks). */
@@ -116,6 +116,7 @@
 				<a
 					class="nav__btn nav__btn--download"
 					href={reportHref}
+					{...fileLinkAttrs(reportHref)}
 					aria-label={reportAria}
 					style:--btn-bg="url({assetUrl(BTN_DOWNLOAD)})"
 				>
@@ -128,6 +129,7 @@
 				<a
 					class="nav__btn nav__btn--download"
 					href={checklistHref}
+					{...fileLinkAttrs(checklistHref)}
 					aria-label={checklistAria}
 					style:--btn-bg="url({assetUrl(BTN_DOWNLOAD)})"
 				>
@@ -185,11 +187,11 @@
 
 				{#if menuOpen}
 					<nav id="nav-menu" class="nav__menu" aria-label="Primary">
-						<a class="nav__menu-item" href={reportHref} onclick={closeMenu}>
+						<a class="nav__menu-item" href={reportHref} {...fileLinkAttrs(reportHref)} onclick={closeMenu}>
 							<img src={assetUrl(ICON_DOWNLOAD)} width="24" height="24" alt="" />
 							<span>{reportAria}</span>
 						</a>
-						<a class="nav__menu-item" href={checklistHref} onclick={closeMenu}>
+						<a class="nav__menu-item" href={checklistHref} {...fileLinkAttrs(checklistHref)} onclick={closeMenu}>
 							<img src={assetUrl(ICON_CHECKLIST)} width="24" height="24" alt="" />
 							<span>{checklistAria}</span>
 						</a>
