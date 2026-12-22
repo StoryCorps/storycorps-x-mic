@@ -15,7 +15,7 @@ export function videoSharePath(videoId: string): string {
 
 /** Copy uses these placeholder anchors for the download CTAs; swap a PDF here when it's revised. */
 const DOWNLOADS: Record<string, string> = {
-	'#download-report': '/media/pdfs/Shared_Purpose_V23.pdf',
+	'#download-report': '/media/pdfs/Shared_Purpose_V26.pdf',
 	'#download-checklist': '/media/pdfs/Shared_Purpose_Checklist_V4.pdf'
 };
 
