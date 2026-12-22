@@ -22,6 +22,8 @@
 		sourceO: number;
 		/** 1 = fixed sticky banner visible. */
 		headerO: number;
+		/** px the fixed banner rides up with the last survey stage once it unpins (≤ 0). */
+		shift: number;
 		slide: number;
 		/** Clone only while Y is pinned and X is still sliding right. */
 		clone: (Rect & { slide: number }) | null;
@@ -33,6 +35,7 @@
 		restO: 1,
 		sourceO: 1,
 		headerO: 0,
+		shift: 0,
 		slide: 0,
 		clone: null
 	};
@@ -82,6 +85,13 @@
 		return bottom > vh * 0.12 && top < vh * 0.92;
 	}
 
+	/** Once the last survey stage unpins, scroll the banner out with it. */
+	function exitShift(vh: number): number {
+		const last = document.getElementById(SURVEY_HEADER_SLUGS[SURVEY_HEADER_SLUGS.length - 1]);
+		if (!last) return 0;
+		return Math.min(0, last.getBoundingClientRect().bottom - vh);
+	}
+
 	/**
 	 * Mobile: no Methods morph — cards stay opaque and scroll off; sticky banner
 	 * fades with ExperimentSetup body copy (same `--p` window), once methods clear.
@@ -114,6 +124,7 @@
 			restO: 1,
 			sourceO: 1,
 			headerO,
+			shift: exitShift(vh),
 			slide: 1,
 			clone: null
 		};
@@ -151,6 +162,7 @@
 				restO: inBlock ? 0 : 1,
 				sourceO: inBlock ? 0 : 1,
 				headerO: inBlock ? 1 : 0,
+				shift: exitShift(vh),
 				slide: 1,
 				clone: null
 			};
@@ -165,6 +177,7 @@
 				restO: inBlock ? 0 : 1,
 				sourceO: inBlock ? 0 : 1,
 				headerO: inBlock ? 1 : 0,
+				shift: exitShift(vh),
 				slide: 1,
 				clone: null
 			};
@@ -208,6 +221,7 @@
 			restO: inBlock ? restO : 1,
 			sourceO: inBlock ? (yPinned ? 0 : 1) : 1,
 			headerO: landed && inBlock ? 1 : 0,
+			shift: exitShift(vh),
 			slide,
 			clone
 		};
@@ -255,7 +269,11 @@
 {/if}
 
 {#if frame.headerO > 0}
-	<p class="survey-header survey-header--fixed" style:opacity={frame.headerO}>
+	<p
+		class="survey-header survey-header--fixed"
+		style:opacity={frame.headerO}
+		style:--exit-shift="{frame.shift}px"
+	>
 		{title}
 	</p>
 {/if}
@@ -305,7 +323,7 @@
 		position: fixed;
 		top: calc(var(--nav-height, 4.5rem) + clamp(1rem, 3.5vh, 1.75rem));
 		left: 50%;
-		transform: translate3d(-50%, 0, 0);
+		transform: translate3d(-50%, var(--exit-shift, 0px), 0);
 		z-index: 42;
 		pointer-events: none;
 	}
